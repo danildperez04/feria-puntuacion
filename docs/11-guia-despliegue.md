@@ -59,7 +59,9 @@ Configuración única, la hace el responsable del proyecto (ADR-0009, ADR-0010):
    - _Required reviewers_: el responsable del proyecto. Ningún job de migraciones arranca sin su
      aprobación.
    - _Deployment branches_: solo `main`.
-   - Secreto del environment `DATABASE_URL`: la cadena de Neon. No se guarda como secreto del
+   - Secreto del environment `DATABASE_URL`: la cadena **directa** de Neon (sin `-pooler`; en
+     _Connect_, desactivar _Connection pooling_). Neon recomienda la conexión directa para las
+     migraciones y la _pooled_ para la app. No se guarda como secreto del
      repositorio, así que ningún otro workflow puede leerla.
 2. **Permitir que Actions abra PR** (_Settings → Actions → General → Workflow permissions_): marcar
    _Allow GitHub Actions to create and approve pull requests_, para release-please.
