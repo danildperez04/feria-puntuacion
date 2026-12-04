@@ -15,7 +15,8 @@
     "format:check": "prettier --check .",
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.ts",
     "check:decisions": "node scripts/check-decisions.ts",
-    "prepare": "husky"
+    "prepare": "husky",
+    "check:api-build": "node scripts/check-api-build.ts"
   },
   "engines": {
     "node": ">=24"
