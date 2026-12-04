@@ -1,57 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Puntúa la feria</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/styles.css">
-</head>
-<body>
-  <header class="top">
-    <p>Feria de cooperativas y emprendimientos del Corredor Seco</p>
-    <h1>Puntúa lo que probaste</h1>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Puntúa la feria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <p>Feria de cooperativas y emprendimientos del Corredor Seco</p>
+      <h1>Puntúa lo que probaste</h1>
+    </header>
 
-  <main>
-    <section class="card" aria-live="polite">
-      <p class="state" id="loading">Cargando participantes…</p>
+    <main>
+      <section class="card" aria-live="polite">
+        <p class="state" id="loading">Cargando participantes…</p>
 
-      <div class="state" id="failed" hidden>
-        <p id="failedText">No pudimos conectar. Revisa tu conexión.</p>
-        <button class="ghost" id="retry" type="button">Reintentar</button>
-      </div>
+        <div class="state" id="failed" hidden>
+          <p id="failedText">No pudimos conectar. Revisa tu conexión.</p>
+          <button class="ghost" id="retry" type="button">Reintentar</button>
+        </div>
 
-      <form id="frm" novalidate hidden>
-        <label class="f" for="part">¿Qué cooperativa o emprendimiento visitaste?</label>
-        <select id="part" name="part" required>
-          <option value="">Elige uno…</option>
-        </select>
+        <form id="frm" novalidate hidden>
+          <label class="f" for="part">¿Qué cooperativa o emprendimiento visitaste?</label>
+          <select id="part" name="part" required>
+            <option value="">Elige uno…</option>
+          </select>
 
-        <fieldset>
-          <legend>¿Qué tal te pareció?</legend>
-          <div class="rates" id="rates"></div>
-        </fieldset>
+          <fieldset>
+            <legend>¿Qué tal te pareció?</legend>
+            <div class="rates" id="rates"></div>
+          </fieldset>
 
-        <p class="err" id="err" role="alert"></p>
-        <button class="go" id="go" type="submit">Enviar puntuación</button>
-      </form>
+          <p class="err" id="err" role="alert"></p>
+          <button class="go" id="go" type="submit">Enviar puntuación</button>
+        </form>
 
-      <div class="ok" id="ok" hidden>
-        <div class="stamp" id="okScore">5</div>
-        <h2>¡Gracias por puntuar!</h2>
-        <p id="okText"></p>
-        <button class="ghost" id="again" type="button">Puntuar otro</button>
-      </div>
-    </section>
+        <div class="ok" id="ok" hidden>
+          <div class="stamp" id="okScore">5</div>
+          <h2>¡Gracias por puntuar!</h2>
+          <p id="okText"></p>
+          <button class="ghost" id="again" type="button">Puntuar otro</button>
+        </div>
+      </section>
 
-    <h3>Tus puntuaciones</h3>
-    <p class="note">Un voto por participante desde este teléfono.</p>
-    <ul class="sum" id="sum"></ul>
-  </main>
+      <h3>Tus puntuaciones</h3>
+      <p class="note">Un voto por participante desde este teléfono.</p>
+      <ul class="sum" id="sum"></ul>
+    </main>
 
-  <script type="module" src="/src/vote.js"></script>
-</body>
+    <script type="module" src="/src/vote.ts"></script>
+  </body>
 </html>

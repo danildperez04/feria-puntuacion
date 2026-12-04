@@ -1,35 +1,53 @@
-import { api } from './api.js';
+import {
+  api,
+  byId,
+  isApiError,
+  type MyVote,
+  type Participant,
+  type ParticipantType,
+} from './api.ts';
 
 const LABELS = ['Malo', 'Regular', 'Bueno', 'Muy bueno', 'Excelente'];
-const TYPE_GROUP = { cooperativa: 'Cooperativas lácteas', emprendimiento: 'Emprendimientos' };
-const TYPE_ONE = { cooperativa: 'Cooperativa láctea', emprendimiento: 'Emprendimiento' };
+const TYPE_GROUP: Record<ParticipantType, string> = {
+  cooperativa: 'Cooperativas lácteas',
+  emprendimiento: 'Emprendimientos',
+};
+const TYPE_ONE: Record<ParticipantType, string> = {
+  cooperativa: 'Cooperativa láctea',
+  emprendimiento: 'Emprendimiento',
+};
 
-const $ = (id) => document.getElementById(id);
-const sel = $('part');
-const frm = $('frm');
-const err = $('err');
-const go = $('go');
+type View = 'loading' | 'failed' | 'form' | 'ok';
 
-let participants = [];
-const myVotes = new Map(); // participantId -> score
+const sel = byId<HTMLSelectElement>('part');
+const frm = byId<HTMLFormElement>('frm');
+const err = byId('err');
+const go = byId<HTMLButtonElement>('go');
 
-const byId = (id) => participants.find((p) => p.id === id);
+let participants: Participant[] = [];
+const myVotes = new Map<string, number>(); // participantId -> score
 
-function show(view) {
-  $('loading').hidden = view !== 'loading';
-  $('failed').hidden = view !== 'failed';
+const findParticipant = (id: string): Participant | undefined =>
+  participants.find((p) => p.id === id);
+
+function show(view: View): void {
+  byId('loading').hidden = view !== 'loading';
+  byId('failed').hidden = view !== 'failed';
   frm.hidden = view !== 'form';
-  $('ok').hidden = view !== 'ok';
+  byId('ok').hidden = view !== 'ok';
 }
 
-function renderRates() {
-  const box = $('rates');
+function renderRates(): void {
+  const box = byId('rates');
   box.textContent = '';
   LABELS.forEach((label, i) => {
     const wrap = document.createElement('label');
     wrap.className = 'r';
     const input = document.createElement('input');
-    Object.assign(input, { type: 'radio', name: 'score', id: `score-${i + 1}`, value: String(i + 1) });
+    input.type = 'radio';
+    input.name = 'score';
+    input.id = `score-${i + 1}`;
+    input.value = String(i + 1);
     const span = document.createElement('span');
     const b = document.createElement('b');
     b.textContent = String(i + 1);
@@ -41,10 +59,10 @@ function renderRates() {
   });
 }
 
-function renderSelect() {
+function renderSelect(): void {
   const keep = sel.value;
   sel.querySelectorAll('optgroup').forEach((g) => g.remove());
-  for (const type of Object.keys(TYPE_GROUP)) {
+  for (const type of Object.keys(TYPE_GROUP) as ParticipantType[]) {
     const list = participants.filter((p) => p.type === type);
     if (!list.length) continue;
     const group = document.createElement('optgroup');
@@ -61,10 +79,10 @@ function renderSelect() {
   sel.value = myVotes.has(keep) ? '' : keep;
 }
 
-function renderSum() {
-  const ul = $('sum');
+function renderSum(): void {
+  const ul = byId('sum');
   ul.textContent = '';
-  const ids = [...myVotes.keys()].filter(byId);
+  const ids = [...myVotes.keys()].filter((id) => findParticipant(id));
   if (!ids.length) {
     const li = document.createElement('li');
     li.className = 'empty';
@@ -72,8 +90,9 @@ function renderSum() {
     ul.append(li);
   }
   for (const id of ids) {
-    const p = byId(id);
+    const p = findParticipant(id);
     const score = myVotes.get(id);
+    if (!p || score === undefined) continue;
     const li = document.createElement('li');
     const n = document.createElement('span');
     n.className = 'n';
@@ -97,10 +116,10 @@ function renderSum() {
   if (all) err.textContent = 'Ya puntuaste a todos los participantes. ¡Gracias!';
 }
 
-async function load() {
+async function load(): Promise<void> {
   show('loading');
   try {
-    const data = await api('/api/participants');
+    const data = await api<{ participants: Participant[]; myVotes: MyVote[] }>('/api/participants');
     participants = data.participants;
     myVotes.clear();
     for (const v of data.myVotes) myVotes.set(v.participantId, v.score);
@@ -115,7 +134,8 @@ async function load() {
 frm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const participantId = sel.value;
-  const score = Number(frm.querySelector('input[name=score]:checked')?.value);
+  const checked = frm.querySelector<HTMLInputElement>('input[name=score]:checked');
+  const score = Number(checked?.value);
   if (!participantId) {
     err.textContent = 'Elige una cooperativa o emprendimiento.';
     sel.focus();
@@ -123,7 +143,7 @@ frm.addEventListener('submit', async (e) => {
   }
   if (!(score >= 1 && score <= 5)) {
     err.textContent = 'Elige una puntuación del 1 al 5.';
-    $('score-1').focus();
+    byId('score-1').focus();
     return;
   }
   err.textContent = '';
@@ -132,21 +152,24 @@ frm.addEventListener('submit', async (e) => {
   try {
     await api('/api/votes', { method: 'POST', body: { participantId, score } });
     myVotes.set(participantId, score);
-    $('okScore').textContent = String(score);
-    $('okText').textContent = `Le diste ${score} (${LABELS[score - 1].toLowerCase()}) a ${byId(participantId).name}.`;
+    byId('okScore').textContent = String(score);
+    const label = LABELS[score - 1]?.toLowerCase() ?? '';
+    const name = findParticipant(participantId)?.name ?? '';
+    byId('okText').textContent = `Le diste ${score} (${label}) a ${name}.`;
     frm.reset();
     renderSelect();
     renderSum();
     show('ok');
-    $('again').focus();
+    byId('again').focus();
   } catch (error) {
-    if (error.status === 409) {
+    const status = isApiError(error) ? error.status : 0;
+    if (status === 409) {
       err.textContent = 'Ya puntuaste a este participante desde este teléfono.';
       await load();
-    } else if (error.status === 404) {
+    } else if (status === 404) {
       err.textContent = 'Este participante ya no está disponible.';
       await load();
-    } else if (error.status === 401) {
+    } else if (status === 401) {
       err.textContent = 'Tu sesión expiró. Vuelve a intentarlo.';
       await load();
     } else {
@@ -162,12 +185,12 @@ frm.addEventListener('change', () => {
   if (err.textContent && !go.disabled) err.textContent = '';
 });
 
-$('again').addEventListener('click', () => {
+byId('again').addEventListener('click', () => {
   show('form');
   sel.focus();
 });
 
-$('retry').addEventListener('click', load);
+byId('retry').addEventListener('click', () => void load());
 
 renderRates();
-load();
+void load();

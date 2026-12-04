@@ -1,100 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Panel de la feria</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/styles.css">
-</head>
-<body>
-  <header class="top">
-    <div class="bar-top">
-      <div>
-        <p>Feria de cooperativas y emprendimientos del Corredor Seco</p>
-        <h1>Ranking y votaciones</h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Panel de la feria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar-top">
+        <div>
+          <p>Feria de cooperativas y emprendimientos del Corredor Seco</p>
+          <h1>Ranking y votaciones</h1>
+        </div>
+        <div class="actions" id="actions" hidden>
+          <a class="ghost" id="export" href="/api/admin/export.csv">Exportar CSV</a>
+          <button class="ghost" id="logout" type="button">Cerrar sesión</button>
+        </div>
       </div>
-      <div class="actions" id="actions" hidden>
-        <a class="ghost" id="export" href="/api/admin/export.csv">Exportar CSV</a>
-        <button class="ghost" id="logout" type="button">Cerrar sesión</button>
+    </header>
+
+    <main class="wide">
+      <p class="state card" id="loading">Cargando…</p>
+
+      <section class="card login" id="login" hidden>
+        <form id="loginForm" novalidate>
+          <label class="f" for="password">Contraseña de administración</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <p class="err" id="loginErr" role="alert"></p>
+          <button class="go" id="loginBtn" type="submit">Entrar</button>
+        </form>
+      </section>
+
+      <div id="panel" hidden>
+        <section class="card">
+          <div class="figs" id="figs"></div>
+          <p class="note" id="updated"></p>
+        </section>
+
+        <section class="card block">
+          <h2>Ranking</h2>
+          <p class="note" id="rankNote"></p>
+          <ul class="legend" aria-label="Notas">
+            <li>1 Malo</li>
+            <li>2 Regular</li>
+            <li>3 Bueno</li>
+            <li>4 Muy bueno</li>
+            <li>5 Excelente</li>
+          </ul>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Participante</th>
+                  <th class="num">Votos</th>
+                  <th class="num">Promedio</th>
+                  <th class="num">Puntaje</th>
+                  <th>Distribución</th>
+                </tr>
+              </thead>
+              <tbody id="ranking"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card block">
+          <h2>Votaciones</h2>
+          <div class="tools">
+            <label class="note" for="filter">Participante</label>
+            <select id="filter">
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha y hora</th>
+                  <th>Participante</th>
+                  <th class="num">Nota</th>
+                  <th>Votante</th>
+                </tr>
+              </thead>
+              <tbody id="votes"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <span id="pageInfo"></span>
+            <button class="ghost" id="prev" type="button">Anterior</button>
+            <button class="ghost" id="next" type="button">Siguiente</button>
+          </div>
+        </section>
       </div>
-    </div>
-  </header>
+    </main>
 
-  <main class="wide">
-    <p class="state card" id="loading">Cargando…</p>
-
-    <section class="card login" id="login" hidden>
-      <form id="loginForm" novalidate>
-        <label class="f" for="password">Contraseña de administración</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-        <p class="err" id="loginErr" role="alert"></p>
-        <button class="go" id="loginBtn" type="submit">Entrar</button>
-      </form>
-    </section>
-
-    <div id="panel" hidden>
-      <section class="card">
-        <div class="figs" id="figs"></div>
-        <p class="note" id="updated"></p>
-      </section>
-
-      <section class="card block">
-        <h2>Ranking</h2>
-        <p class="note" id="rankNote"></p>
-        <ul class="legend" aria-label="Notas">
-          <li>1 Malo</li><li>2 Regular</li><li>3 Bueno</li><li>4 Muy bueno</li><li>5 Excelente</li>
-        </ul>
-        <div class="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Participante</th>
-                <th class="num">Votos</th>
-                <th class="num">Promedio</th>
-                <th class="num">Puntaje</th>
-                <th>Distribución</th>
-              </tr>
-            </thead>
-            <tbody id="ranking"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="card block">
-        <h2>Votaciones</h2>
-        <div class="tools">
-          <label class="note" for="filter">Participante</label>
-          <select id="filter">
-            <option value="">Todos</option>
-          </select>
-        </div>
-        <div class="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Fecha y hora</th>
-                <th>Participante</th>
-                <th class="num">Nota</th>
-                <th>Votante</th>
-              </tr>
-            </thead>
-            <tbody id="votes"></tbody>
-          </table>
-        </div>
-        <div class="pager">
-          <span id="pageInfo"></span>
-          <button class="ghost" id="prev" type="button">Anterior</button>
-          <button class="ghost" id="next" type="button">Siguiente</button>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <script type="module" src="/src/admin.js"></script>
-</body>
+    <script type="module" src="/src/admin.ts"></script>
+  </body>
 </html>
