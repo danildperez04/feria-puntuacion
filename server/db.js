@@ -1,4 +1,4 @@
-// Database adapters. The app only depends on this small interface:
+// Neon adapter. The app only depends on this small interface (see also pglite.js):
 //   query(text, params) -> Promise<rows[]>
 //   exec(text)          -> Promise<void>   (multi-statement SQL, used by migrations)
 import { neon, Client } from '@neondatabase/serverless';
@@ -18,19 +18,5 @@ export function neonDb(connectionString) {
         await client.end();
       }
     },
-  };
-}
-
-/** Embedded Postgres (PGlite) for tests and local development. */
-export async function pgliteDb(dataDir) {
-  const { PGlite } = await import('@electric-sql/pglite');
-  const pg = dataDir ? new PGlite(dataDir) : new PGlite();
-  await pg.waitReady;
-  return {
-    query: async (text, params = []) => (await pg.query(text, params)).rows,
-    exec: async (text) => {
-      await pg.exec(text);
-    },
-    close: () => pg.close(),
   };
 }

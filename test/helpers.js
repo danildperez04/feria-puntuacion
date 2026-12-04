@@ -1,4 +1,4 @@
-import { pgliteDb } from '../server/db.js';
+import { pgliteDb } from '../server/pglite.js';
 import { migrate } from '../server/migrate.js';
 import { seed } from '../server/seed.js';
 import { createApp } from '../server/app.js';
