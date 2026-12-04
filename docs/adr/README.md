@@ -1,0 +1,19 @@
+# Decisiones de arquitectura (ADR)
+
+Cada decisión que cambia cómo se construye el sistema queda registrada aquí, con su
+contexto y las alternativas descartadas, para que dentro de un año se entienda por qué.
+
+| ADR | Decisión | Estado |
+| --- | -------- | ------ |
+| [0001](0001-stack-vercel-hono-neon.md) | Stack: Vercel (Vite + Hono) y Neon Postgres | Aceptada |
+| [0002](0002-identidad-votante-cookie-firmada.md) | Identidad del votante con token anónimo en cookie firmada | Aceptada |
+| [0003](0003-ranking-promedio-bayesiano.md) | Ranking con promedio bayesiano | Aceptada |
+| [0004](0004-autenticacion-admin.md) | Autenticación del admin con contraseña única y cookie firmada | Aceptada |
+| [0005](0005-proteccion-csrf.md) | Protección CSRF con mismo origen y JSON obligatorio | Aceptada |
+| [0006](0006-pglite-desarrollo-y-pruebas.md) | PGlite para desarrollo local y pruebas | Aceptada |
+
+## Cómo escribir uno
+
+Copiar `plantilla.md` a `NNNN-titulo-corto.md` (número siguiente), completar y abrir un
+PR. Estados: `Propuesta` → `Aceptada` o `Rechazada`; una decisión que se reemplaza
+pasa a `Reemplazada por NNNN` (no se borra).
