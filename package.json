@@ -14,18 +14,23 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.ts",
-    "check:decisions": "node scripts/check-decisions.ts"
+    "check:decisions": "node scripts/check-decisions.ts",
+    "prepare": "husky"
   },
   "engines": {
     "node": ">=24"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.10.2",
     "typescript": "6.0.3",
     "typescript-eslint": "^8.74.0",
@@ -37,5 +42,14 @@
     "@neondatabase/serverless": "^1.2.2",
     "hono": "^4.13.23"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.18.0",
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{js,mjs,json,css,html,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
 }
