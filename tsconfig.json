@@ -2,6 +2,8 @@
   // Server, API function, scripts and tests (Node 24). The browser code has its own
   // config in src/tsconfig.json. Files run directly with Node's type stripping, so only
   // erasable syntax is allowed and relative imports keep their .ts extension.
+  // Vercel compiles each file to .js but keeps import paths as written, so
+  // rewriteRelativeImportExtensions turns './app.ts' into './app.js' on emit (ADR-0011).
   "compilerOptions": {
     "target": "ES2024",
     "lib": ["ES2024"],
@@ -14,6 +16,7 @@
     "noFallthroughCasesInSwitch": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
