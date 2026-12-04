@@ -58,12 +58,12 @@
 
 ## 4. Riesgos abiertos
 
-| Riesgo                                                                    | Impacto | Acción                                                                | Responsable                    |
-| ------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------- | ------------------------------ |
-| Despliegue en Vercel sin verificar (pnpm 12, imports `.ts` de la función) | Alto    | Desplegar en el Sprint 1 y seguir `11-guia-despliegue.md`             | Danild Pérez                   |
-| Votos repetidos borrando cookies                                          | Medio   | Presentar los resultados como indicativos; preguntar si habrá premios | Danild Pérez y la organización |
-| Conectividad en el lugar                                                  | Alto    | Confirmar con la organización si hay wifi o buena señal               | Organización                   |
-| Carga en el pico de la feria sin medir                                    | Medio   | Prueba de carga en el Sprint 2 (RNF-06)                               | Danild Pérez                   |
+| Riesgo                                                                                                   | Impacto | Acción                                                                | Responsable                    |
+| -------------------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------- | ------------------------------ |
+| La función de Vercel falló con «module not found» por los imports `.ts`; arreglo sin verificar en Vercel | Alto    | Deploy de preview con ADR-0011; si falla, imports `.js` + tsx         | Danild Pérez                   |
+| Votos repetidos borrando cookies                                                                         | Medio   | Presentar los resultados como indicativos; preguntar si habrá premios | Danild Pérez y la organización |
+| Conectividad en el lugar                                                                                 | Alto    | Confirmar con la organización si hay wifi o buena señal               | Organización                   |
+| Carga en el pico de la feria sin medir                                                                   | Medio   | Prueba de carga en el Sprint 2 (RNF-06)                               | Danild Pérez                   |
 
 ## 5. Decisiones pendientes
 
@@ -76,6 +76,7 @@
 | ¿Se implementa abrir y cerrar la votación (HU-09)?                          | Danild Pérez | 12 dic       |
 | Idioma de los comentarios del código (hoy inglés; el playbook dice español) | Danild Pérez | 11 dic       |
 | Aprobar ADR-0009 (flujo de git) y ADR-0010 (migraciones desde Actions)      | Danild Pérez | 11 dic       |
+| Aprobar ADR-0011 (imports `.ts` en Vercel) tras el deploy de preview        | Danild Pérez | 11 dic       |
 
 ## 6. Próximos pasos
 

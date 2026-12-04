@@ -139,6 +139,10 @@ Node 24 ejecuta los `.ts` directamente (eliminación de tipos), sin paso de comp
 relativos llevan la extensión `.ts` y solo se usa sintaxis borrable (`erasableSyntaxOnly`). Vite
 compila los `.ts` del navegador. Ver ADR-0007.
 
+Vercel compila cada `.ts` de la función a `.js` por separado y no cambia las rutas de los imports.
+`rewriteRelativeImportExtensions` hace que `tsc` emita `./app.js` en lugar de `./app.ts`, y
+`pnpm check:api-build` compila la función así e importa el resultado en el CI (ADR-0011).
+
 ## 7. Decisiones
 
 | ADR                                                  | Decisión                                                              |
@@ -153,6 +157,7 @@ compila los `.ts` del navegador. Ver ADR-0007.
 | [0008](adr/0008-limites-de-los-agentes.md)           | Límites de los agentes de IA y chequeo de decisiones en CI            |
 | [0009](adr/0009-flujo-git-y-versionado.md)           | Flujo de git con solo `main`, commitlint, release-please y Dependabot |
 | [0010](adr/0010-migraciones-desde-actions.md)        | Migraciones de producción desde Actions con aprobación                |
+| [0011](adr/0011-imports-ts-en-vercel.md)             | Reescritura de imports `.ts` para la función de Vercel y prueba en CI |
 
 ## 8. Dependencias
 

@@ -15,6 +15,7 @@ contexto y las alternativas descartadas, para que dentro de un año se entienda 
 | [0008](0008-limites-de-los-agentes.md)           | Límites de los agentes de IA y chequeo de decisiones en CI            | Aceptada  |
 | [0009](0009-flujo-git-y-versionado.md)           | Flujo de git con solo `main`, commitlint, release-please y Dependabot | Propuesta |
 | [0010](0010-migraciones-desde-actions.md)        | Migraciones de producción desde Actions con aprobación                | Propuesta |
+| [0011](0011-imports-ts-en-vercel.md)             | Reescritura de imports `.ts` para la función de Vercel y prueba en CI | Propuesta |
 
 ## Cómo escribir uno
 

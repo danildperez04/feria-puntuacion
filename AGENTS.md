@@ -104,6 +104,7 @@ pnpm install
 pnpm dev                                   # local: API + PGlite + Vite en http://localhost:5173
 pnpm lint && pnpm typecheck && pnpm test   # antes de dar algo por terminado
 pnpm format:check && pnpm check:decisions  # también los corre el CI
+pnpm check:api-build                       # la función de Vercel compilada carga (ADR-0011)
 pnpm build
 ```
 
