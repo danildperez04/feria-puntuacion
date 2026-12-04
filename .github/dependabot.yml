@@ -1,0 +1,48 @@
+# Dependabot opens PRs to keep dependencies and actions up to date (ADR-0009).
+# Grouped PRs to avoid flooding; security updates arrive separately as soon as published.
+# A new dependency still needs its row in docs/14 §8 and an ADR: check:decisions fails otherwise.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: America/Managua
+    target-branch: main
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
+    groups:
+      tooling:
+        patterns:
+          [
+            'eslint*',
+            '@eslint/*',
+            'typescript*',
+            'prettier',
+            'vitest',
+            '@commitlint/*',
+            'husky',
+            'lint-staged',
+            '@types/*',
+            'globals',
+          ]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: America/Managua
+    target-branch: main
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns: ['*']

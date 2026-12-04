@@ -1,0 +1,35 @@
+name: Release
+
+# release-please reads the Conventional Commits that reach main and keeps a release PR
+# open (version + CHANGELOG). Merging it creates the vX.Y.Z tag and the GitHub Release.
+# Vercel deploys main on its own; this workflow only versions (ADR-0009).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    name: Versión y CHANGELOG
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # tag, Release and CHANGELOG
+      pull-requests: write # release PR
+      issues: write # autorelease labels
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          # Fine-grained PAT (secret RELEASE_PLEASE_TOKEN): a PR opened with GITHUB_TOKEN
+          # does not trigger CI, so the release PR would have no checks. Setup: docs/11 §3.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          target-branch: main
