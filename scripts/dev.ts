@@ -6,17 +6,19 @@ import { randomBytes } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { serve } from '@hono/node-server';
 import { createServer } from 'vite';
-import { pgliteDb } from '../server/pglite.js';
-import { migrate } from '../server/migrate.js';
-import { seed } from '../server/seed.js';
-import { createApp } from '../server/app.js';
+import { pgliteDb } from '../server/pglite.ts';
+import { migrate } from '../server/migrate.ts';
+import { seed } from '../server/seed.ts';
+import { createApp } from '../server/app.ts';
 
 const API_PORT = 8787;
 
 let adminPassword = process.env.ADMIN_PASSWORD;
 if (!adminPassword) {
   adminPassword = randomBytes(12).toString('base64url');
-  console.log(`\n  ADMIN_PASSWORD not set: using a temporary one for this run -> ${adminPassword}\n`);
+  console.log(
+    `\n  ADMIN_PASSWORD not set: using a temporary one for this run -> ${adminPassword}\n`,
+  );
 }
 const cookieSecret = process.env.COOKIE_SECRET || randomBytes(32).toString('base64url');
 

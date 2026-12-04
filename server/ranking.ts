@@ -1,24 +1,51 @@
 // Ranking with a Bayesian average, so a product with one 5 does not beat
-// a product with eighty votes averaging 4.8.
+// a product with eighty votes averaging 4.8 (ADR-0003).
 //
 //   bayes = (v / (v + m)) * R + (m / (v + m)) * C
 //   R = participant average, v = participant votes,
 //   C = global average of all votes, m = confidence weight (votes).
+import type { ParticipantType } from './seed.ts';
 
 export const DEFAULT_M = 5;
 
-/**
- * @param {Array<{id:string,name:string,type:string,votes:number,sum:number,dist:number[]}>} rows
- * @param {number} m
- */
-export function rank(rows, m = DEFAULT_M) {
+export interface ScoreRow {
+  id: string;
+  name: string;
+  type: ParticipantType;
+  votes: number;
+  sum: number;
+  /** Vote counts for scores 1..5. */
+  dist: number[];
+}
+
+export interface RankedRow {
+  id: string;
+  name: string;
+  type: ParticipantType;
+  votes: number;
+  avg: number | null;
+  bayes: number | null;
+  dist: number[];
+  position: number | null;
+}
+
+export interface Ranking {
+  m: number;
+  globalAvg: number;
+  totalVotes: number;
+  participantsWithVotes: number;
+  ranking: RankedRow[];
+}
+
+export function rank(rows: ScoreRow[], m: number = DEFAULT_M): Ranking {
   const totalVotes = rows.reduce((a, r) => a + r.votes, 0);
   const totalSum = rows.reduce((a, r) => a + r.sum, 0);
   const globalAvg = totalVotes ? totalSum / totalVotes : 0;
 
-  const ranked = rows.map((r) => {
+  const ranked: RankedRow[] = rows.map((r) => {
     const avg = r.votes ? r.sum / r.votes : null;
-    const bayes = r.votes ? (r.votes / (r.votes + m)) * avg + (m / (r.votes + m)) * globalAvg : null;
+    const bayes =
+      avg === null ? null : (r.votes / (r.votes + m)) * avg + (m / (r.votes + m)) * globalAvg;
     return {
       id: r.id,
       name: r.name,
@@ -27,6 +54,7 @@ export function rank(rows, m = DEFAULT_M) {
       avg: avg === null ? null : round(avg),
       bayes: bayes === null ? null : round(bayes),
       dist: r.dist,
+      position: null,
     };
   });
 
@@ -49,6 +77,6 @@ export function rank(rows, m = DEFAULT_M) {
   };
 }
 
-function round(n) {
+function round(n: number): number {
   return Math.round(n * 100) / 100;
 }

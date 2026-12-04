@@ -1,6 +1,6 @@
 // Vercel Function entry. vercel.json rewrites /api/* here; Hono routes the path.
-import { createApp } from '../server/app.js';
-import { neonDb } from '../server/db.js';
+import { createApp } from '../server/app.ts';
+import { neonDb } from '../server/db.ts';
 
 const app = createApp({
   db: neonDb(process.env.DATABASE_URL),
@@ -10,5 +10,5 @@ const app = createApp({
   timeZone: process.env.APP_TIMEZONE || 'UTC',
 });
 
-export const GET = (request) => app.fetch(request);
-export const POST = (request) => app.fetch(request);
+export const GET = (request: Request): Response | Promise<Response> => app.fetch(request);
+export const POST = (request: Request): Response | Promise<Response> => app.fetch(request);
