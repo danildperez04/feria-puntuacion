@@ -1,0 +1,24 @@
+{
+  // Server, API function, scripts and tests (Node 24). The browser code has its own
+  // config in src/tsconfig.json. Files run directly with Node's type stripping, so only
+  // erasable syntax is allowed and relative imports keep their .ts extension.
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true
+  },
+  "include": ["server", "api", "scripts", "tools", "test", "*.config.ts"]
+}

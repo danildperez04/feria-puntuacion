@@ -1,0 +1,5 @@
+dist/
+.data/
+.vercel/
+coverage/
+pnpm-lock.yaml
