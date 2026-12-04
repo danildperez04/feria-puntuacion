@@ -74,7 +74,6 @@
 | ¿Habrá premios según el ranking? (si los hay, códigos de entrada, ADR-0002) | Organización | 11 dic       |
 | ¿Una nota o varios criterios?                                               | Organización | 11 dic       |
 | ¿Se implementa abrir y cerrar la votación (HU-09)?                          | Danild Pérez | 12 dic       |
-| Aprobar ADR-0007 (TypeScript) y ADR-0008 (límites de los agentes)           | Danild Pérez | 11 dic       |
 | Idioma de los comentarios del código (hoy inglés; el playbook dice español) | Danild Pérez | 11 dic       |
 
 ## 6. Próximos pasos

@@ -3,16 +3,16 @@
 Cada decisión que cambia cómo se construye el sistema queda registrada aquí, con su
 contexto y las alternativas descartadas, para que dentro de un año se entienda por qué.
 
-| ADR                                              | Decisión                                                      | Estado    |
-| ------------------------------------------------ | ------------------------------------------------------------- | --------- |
-| [0001](0001-stack-vercel-hono-neon.md)           | Stack: Vercel (Vite + Hono) y Neon Postgres                   | Aceptada  |
-| [0002](0002-identidad-votante-cookie-firmada.md) | Identidad del votante con token anónimo en cookie firmada     | Aceptada  |
-| [0003](0003-ranking-promedio-bayesiano.md)       | Ranking con promedio bayesiano                                | Aceptada  |
-| [0004](0004-autenticacion-admin.md)              | Autenticación del admin con contraseña única y cookie firmada | Aceptada  |
-| [0005](0005-proteccion-csrf.md)                  | Protección CSRF con mismo origen y JSON obligatorio           | Aceptada  |
-| [0006](0006-pglite-desarrollo-y-pruebas.md)      | PGlite para desarrollo local y pruebas                        | Aceptada  |
-| [0007](0007-typescript-y-convenciones.md)        | TypeScript estricto y convenciones del playbook               | Propuesta |
-| [0008](0008-limites-de-los-agentes.md)           | Límites de los agentes de IA y chequeo de decisiones en CI    | Propuesta |
+| ADR                                              | Decisión                                                      | Estado   |
+| ------------------------------------------------ | ------------------------------------------------------------- | -------- |
+| [0001](0001-stack-vercel-hono-neon.md)           | Stack: Vercel (Vite + Hono) y Neon Postgres                   | Aceptada |
+| [0002](0002-identidad-votante-cookie-firmada.md) | Identidad del votante con token anónimo en cookie firmada     | Aceptada |
+| [0003](0003-ranking-promedio-bayesiano.md)       | Ranking con promedio bayesiano                                | Aceptada |
+| [0004](0004-autenticacion-admin.md)              | Autenticación del admin con contraseña única y cookie firmada | Aceptada |
+| [0005](0005-proteccion-csrf.md)                  | Protección CSRF con mismo origen y JSON obligatorio           | Aceptada |
+| [0006](0006-pglite-desarrollo-y-pruebas.md)      | PGlite para desarrollo local y pruebas                        | Aceptada |
+| [0007](0007-typescript-y-convenciones.md)        | TypeScript estricto y convenciones del playbook               | Aceptada |
+| [0008](0008-limites-de-los-agentes.md)           | Límites de los agentes de IA y chequeo de decisiones en CI    | Aceptada |
 
 ## Cómo escribir uno
 

@@ -1,9 +1,9 @@
 # 0008 — Límites de los agentes de IA y chequeo de decisiones en CI
 
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 - **Fecha:** 2026-12-04
 - **Propone:** agente (Claude)
-- **Decide:** pendiente
+- **Decide:** Danild Gabriel Pérez Martínez
 
 ## Contexto
 

@@ -1,9 +1,9 @@
 # 0007 — TypeScript estricto y convenciones del playbook
 
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 - **Fecha:** 2026-12-04
 - **Propone:** agente (Claude)
-- **Decide:** pendiente
+- **Decide:** Danild Gabriel Pérez Martínez
 
 ## Contexto
 
