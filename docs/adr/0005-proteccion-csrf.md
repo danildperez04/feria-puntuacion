@@ -2,7 +2,9 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-04
+- **Propone:** agente (Claude)
 - **Decide:** Danild Pérez
+- **Aprobación:** propuesta por el agente y aprobada por Danild Pérez el 2026-12-04, en la revisión de la fase de TypeScript.
 
 ## Contexto
 
@@ -20,6 +22,7 @@ el navegador de un visitante vote o inicie sesión sin que lo sepa.
 ## Decisión
 
 Opción 3:
+
 - toda petición que no sea GET o HEAD debe traer una cabecera `Origin` con el mismo host que la
   petición, o recibe 403;
 - también debe traer `Content-Type: application/json`, o recibe 415;

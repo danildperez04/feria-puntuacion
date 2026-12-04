@@ -16,13 +16,13 @@ Navegador ──> Vercel ── estático (Vite): index.html, admin.html
                     └── /api/* ──> Vercel Function (Hono) ──> Neon (Postgres)
 ```
 
-| Pieza | Tecnología | Archivo |
-| ----- | ---------- | ------- |
-| Páginas | HTML + JS sin framework, compilado con Vite | `index.html`, `admin.html`, `src/` |
-| API | Hono | `server/app.js`, entrada de Vercel en `api/index.js` |
-| Base de datos | Neon Postgres (producción) y PGlite (local y pruebas) | `server/db.js`, `server/pglite.js` |
-| Esquema | Migraciones SQL | `db/migrations/` |
-| Participantes | JSON que se carga con el script de migración | `db/participants.json` |
+| Pieza         | Tecnología                                            | Archivo                                              |
+| ------------- | ----------------------------------------------------- | ---------------------------------------------------- |
+| Páginas       | HTML + TypeScript sin framework, compilado con Vite   | `index.html`, `admin.html`, `src/`                   |
+| API           | Hono                                                  | `server/app.ts`, entrada de Vercel en `api/index.ts` |
+| Base de datos | Neon Postgres (producción) y PGlite (local y pruebas) | `server/db.ts`, `server/pglite.ts`                   |
+| Esquema       | Migraciones SQL                                       | `db/migrations/`                                     |
+| Participantes | JSON que se carga con el script de migración          | `db/participants.json`                               |
 
 La documentación completa está en [`docs/`](docs/README.md): definición, PRD, backlog, arquitectura,
 esquema de base de datos, despliegue, plan de pruebas, glosario, checklist UAT y los
@@ -46,11 +46,20 @@ temporal en la consola.
 ## Pruebas
 
 ```bash
-pnpm test    # API completa contra PGlite, ranking, CSV y validación de participantes
+pnpm lint && pnpm typecheck && pnpm test   # antes de dar algo por terminado
+pnpm format:check                          # formato (Prettier)
+pnpm check:decisions                       # dependencias y ADR registrados (ADR-0008)
 pnpm build
 ```
 
-El CI (`.github/workflows/ci.yml`) ejecuta los dos comandos en cada push a `main` y en cada PR.
+Las pruebas unitarias están junto al código (`server/*.spec.ts`) y las de la API completa, contra
+PGlite, en `test/api.e2e.spec.ts`. El CI (`.github/workflows/ci.yml`) ejecuta todo en cada push a
+`main` y en cada PR.
+
+## Asistentes de IA
+
+Quien use un asistente de código (Claude, Cursor, Copilot…) debe hacer que lea
+[`AGENTS.md`](AGENTS.md), que fija qué puede decidir solo y qué tiene que consultar.
 
 ## Participantes
 

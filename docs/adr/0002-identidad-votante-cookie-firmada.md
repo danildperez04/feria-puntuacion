@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-04
+- **Propone:** agente (Claude), con alternativas
 - **Decide:** Danild Pérez
 
 ## Contexto
@@ -25,6 +26,7 @@ legítimos y no frenaría a quien hace trampa.
 ## Decisión
 
 Opción 1:
+
 - en la primera visita, el servidor genera un identificador aleatorio de 128 bits y lo entrega en la
   cookie `vid`, firmada con HMAC (`COOKIE_SECRET`), HttpOnly, SameSite=Lax, Secure y con vida de 60
   días;

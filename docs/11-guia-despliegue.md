@@ -20,10 +20,10 @@ Estado: `PENDIENTE`. Esta guía todavía no se ha ejecutado contra Vercel y Neon
 Teléfonos ──────────────────────────────────> Vercel
                                               ├─ CDN: /, /admin, /assets/*   (dist/)
                                               └─ Function: /api/*  ──TLS──> Neon Postgres
-                                                 (api/index.js, Node)        (cadena pooled)
+                                                 (api/index.ts, Node)        (cadena pooled)
 ```
 
-- `vercel.json` reescribe `/api/(.*)` hacia la función `api/index.js` y aplica las cabeceras de
+- `vercel.json` reescribe `/api/(.*)` hacia la función `api/index.ts` y aplica las cabeceras de
   seguridad a todas las rutas.
 - `cleanUrls: true` sirve `admin.html` en `/admin`.
 
@@ -31,23 +31,23 @@ Teléfonos ───────────────────────
 
 No hay servidor propio. Hace falta:
 
-| Requisito | Para qué |
-| --------- | -------- |
-| Cuenta de Vercel (plan Hobby) | Alojar las páginas y la función |
-| Cuenta de Neon (plan Free) | Base de datos |
-| Repositorio en GitHub | Despliegue automático y CI |
+| Requisito                             | Para qué                                   |
+| ------------------------------------- | ------------------------------------------ |
+| Cuenta de Vercel (plan Hobby)         | Alojar las páginas y la función            |
+| Cuenta de Neon (plan Free)            | Base de datos                              |
+| Repositorio en GitHub                 | Despliegue automático y CI                 |
 | Node 24 y pnpm 12 en la máquina local | Aplicar migraciones y cargar participantes |
 
 ## 4. Configuración y secretos
 
-Se configuran en Vercel, en *Project Settings → Environment Variables*. Nunca van en el repositorio.
+Se configuran en Vercel, en _Project Settings → Environment Variables_. Nunca van en el repositorio.
 
-| Variable | Descripción | Cómo se genera |
-| -------- | ----------- | -------------- |
-| `DATABASE_URL` | Cadena de conexión de Neon (*pooled*) | Panel de Neon → *Connect* |
-| `ADMIN_PASSWORD` | Contraseña del panel, de 16 caracteres como mínimo | Gestor de contraseñas; se entrega a la organización por un canal privado |
-| `COOKIE_SECRET` | Secreto con que se firman las cookies, de 32 caracteres como mínimo | `node -e "console.log(crypto.randomBytes(32).toString('base64url'))"` |
-| `APP_TIMEZONE` | Zona horaria de las fechas del CSV | Nombre IANA, p. ej. `America/Managua` (falta confirmar el país) |
+| Variable         | Descripción                                                         | Cómo se genera                                                           |
+| ---------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `DATABASE_URL`   | Cadena de conexión de Neon (_pooled_)                               | Panel de Neon → _Connect_                                                |
+| `ADMIN_PASSWORD` | Contraseña del panel, de 16 caracteres como mínimo                  | Gestor de contraseñas; se entrega a la organización por un canal privado |
+| `COOKIE_SECRET`  | Secreto con que se firman las cookies, de 32 caracteres como mínimo | `node -e "console.log(crypto.randomBytes(32).toString('base64url'))"`    |
+| `APP_TIMEZONE`   | Zona horaria de las fechas del CSV                                  | Nombre IANA, p. ej. `America/Managua` (falta confirmar el país)          |
 
 Si falta una variable o es débil, la función falla al arrancar y no queda abierta.
 
@@ -55,7 +55,7 @@ Si falta una variable o es débil, la función falla al arrancar y no queda abie
 
 ### Primera vez
 
-1. Crear el proyecto en Neon, en la región más cercana al público, y copiar la cadena *pooled*.
+1. Crear el proyecto en Neon, en la región más cercana al público, y copiar la cadena _pooled_.
 2. Poner la lista real en `db/participants.json` y hacer commit.
 3. Aplicar el esquema y cargar los participantes desde la máquina local:
    ```bash
@@ -63,7 +63,7 @@ Si falta una variable o es débil, la función falla al arrancar y no queda abie
    ```
 4. Subir el repo a GitHub e importarlo en Vercel. `vercel.json` ya define la instalación, el build y
    la carpeta de salida.
-5. Definir las variables de §4 en *Production*. *Preview* solo si se usa una base aparte.
+5. Definir las variables de §4 en _Production_. _Preview_ solo si se usa una base aparte.
 6. Desplegar y comprobar:
    - `GET /api/participants` devuelve la lista y una cookie `vid` con `Secure`;
    - `/admin` pide la contraseña y, tras entrar, muestra el ranking;
@@ -83,14 +83,15 @@ Si falta una variable o es débil, la función falla al arrancar y no queda abie
 
 ## 6. Respaldo y restauración
 
-| Cuándo | Qué | Dónde |
-| ------ | --- | ----- |
-| Antes de abrir la feria | Rama de Neon (*branch*) como punto de restauración | Neon |
-| Cada 2 h durante la feria | CSV desde el panel ("Exportar CSV") | Equipo del operador y carpeta compartida de la fundación |
-| Al cierre | CSV final y `pg_dump "$DATABASE_URL" > feria-AAAA-MM-DD.sql` | Equipo del operador |
+| Cuándo                    | Qué                                                          | Dónde                                                    |
+| ------------------------- | ------------------------------------------------------------ | -------------------------------------------------------- |
+| Antes de abrir la feria   | Rama de Neon (_branch_) como punto de restauración           | Neon                                                     |
+| Cada 2 h durante la feria | CSV desde el panel ("Exportar CSV")                          | Equipo del operador y carpeta compartida de la fundación |
+| Al cierre                 | CSV final y `pg_dump "$DATABASE_URL" > feria-AAAA-MM-DD.sql` | Equipo del operador                                      |
 
 **Restaurar:**
-- Desde la rama de Neon (*Restore*).
+
+- Desde la rama de Neon (_Restore_).
 - O cargando el volcado en una base nueva con `psql "$DATABASE_URL" < feria-….sql` y cambiando
   `DATABASE_URL` en Vercel.
 

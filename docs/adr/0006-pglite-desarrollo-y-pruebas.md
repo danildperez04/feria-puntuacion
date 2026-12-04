@@ -2,7 +2,9 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-04
+- **Propone:** agente (Claude)
 - **Decide:** Danild Pérez
+- **Aprobación:** propuesta por el agente y aprobada por Danild Pérez el 2026-12-04, en la revisión de la fase de TypeScript.
 
 ## Contexto
 
@@ -21,7 +23,8 @@ reales (`UNIQUE`, `CHECK`, FK), sin depender de la cuenta de Neon ni de la red.
 
 ## Decisión
 
-Opción 4. `server/pglite.js` expone la misma interfaz que el adaptador de Neon (`query` y `exec`):
+Opción 4. `server/pglite.ts` expone la misma interfaz que el adaptador de Neon (`query` y `exec`):
+
 - cada prueba crea una instancia en memoria;
 - `pnpm dev` guarda los datos en `.data/pglite`.
 

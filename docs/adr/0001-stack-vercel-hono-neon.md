@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-04
+- **Propone:** agente (Claude), con alternativas
 - **Decide:** Danild Pérez
 
 ## Contexto
@@ -37,6 +38,7 @@ seguro por defecto y dar poco trabajo de operación. Ya estaba decidido que el f
 ## Decisión
 
 Opción 5:
+
 - las páginas son estáticas, compiladas con Vite;
 - la API es Hono en una Vercel Function en `/api`, en el mismo dominio;
 - la base de datos es Neon Postgres, consultada por HTTP con `@neondatabase/serverless`.

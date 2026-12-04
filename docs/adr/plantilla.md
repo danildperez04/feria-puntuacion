@@ -2,7 +2,8 @@
 
 - **Estado:** Propuesta | Aceptada | Rechazada | Reemplazada por NNNN
 - **Fecha:** AAAA-MM-DD
-- **Decide:** quién toma la decisión
+- **Propone:** quién la propone: una persona o un agente, p. ej. `agente (Claude)`
+- **Decide:** la persona que la aprueba; `pendiente` mientras esté en `Propuesta`. Nunca un agente
 
 ## Contexto
 

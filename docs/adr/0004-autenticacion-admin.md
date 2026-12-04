@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-04
+- **Propone:** agente (Claude), con alternativas
 - **Decide:** Danild Pérez
 
 ## Contexto
@@ -21,6 +22,7 @@ acceso a terceros sin construir un sistema de usuarios.
 ## Decisión
 
 Opción 3:
+
 - `ADMIN_PASSWORD` tiene 16 caracteres como mínimo y se compara en tiempo constante;
 - la sesión es la cookie `adm`, firmada con HMAC, que contiene su propia expiración: 8 h, HttpOnly,
   SameSite=Strict y Secure;

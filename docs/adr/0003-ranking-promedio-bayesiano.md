@@ -2,7 +2,9 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-04
+- **Propone:** agente (Claude)
 - **Decide:** Danild Pérez
+- **Aprobación:** propuesta por el agente y aprobada por Danild Pérez el 2026-12-04, en la revisión de la fase de TypeScript.
 
 ## Contexto
 
@@ -38,4 +40,4 @@ votos van al final, sin posición.
   ajuste se entienda (RF-05).
 - `m` se puede cambiar con `?m=` en `/api/admin/ranking`, sin desplegar de nuevo, si la organización
   prefiere otro equilibrio.
-- El cálculo vive en `server/ranking.js`, como función pura con pruebas (PT-01 y PT-02).
+- El cálculo vive en `server/ranking.ts`, como función pura con pruebas (PT-01 y PT-02).
