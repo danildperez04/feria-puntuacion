@@ -1,6 +1,6 @@
 # Guía de Despliegue — Feria de cooperativas: sistema de puntuación
 
-**Versión:** 0.1.0
+**Versión:** 0.2.0
 **Fecha:** 2026-12-04
 **Autor:** Danild Pérez
 
@@ -51,24 +51,49 @@ Se configuran en Vercel, en _Project Settings → Environment Variables_. Nunca 
 
 Si falta una variable o es débil, la función falla al arrancar y no queda abierta.
 
+### 4.1 GitHub (repositorio público)
+
+Configuración única, la hace el responsable del proyecto (ADR-0009, ADR-0010):
+
+1. **Environment `production`** (_Settings → Environments → New environment_):
+   - _Required reviewers_: el responsable del proyecto. Ningún job de migraciones arranca sin su
+     aprobación.
+   - _Deployment branches_: solo `main`.
+   - Secreto del environment `DATABASE_URL`: la cadena de Neon. No se guarda como secreto del
+     repositorio, así que ningún otro workflow puede leerla.
+2. **Permitir que Actions abra PR** (_Settings → Actions → General → Workflow permissions_): marcar
+   _Allow GitHub Actions to create and approve pull requests_, para release-please.
+3. **Token de release-please:** _fine-grained personal access token_ con acceso **solo a este
+   repositorio**, permisos _Contents_, _Pull requests_ e _Issues_ de lectura y escritura, y
+   vencimiento. Guardarlo como secreto de Actions `RELEASE_PLEASE_TOKEN` y anotar la fecha de
+   renovación. Sin él, el PR de release se abre con `GITHUB_TOKEN` y el CI no corre sobre él.
+4. **Protección de `main`:** exigir PR y los checks _Calidad_ y _Lint · typecheck · pruebas · build_
+   del CI, sin push directo.
+5. **Dependabot:** activar las _security updates_ en _Settings → Code security_. Las actualizaciones
+   periódicas ya están en `.github/dependabot.yml`.
+
+Repositorio público: el código y el historial son visibles. Ningún secreto va en el repositorio; los
+PR desde forks no reciben secretos (el CI solo usa `pull_request` y permisos de lectura).
+
 ## 5. Despliegue
 
 ### Primera vez
 
 1. Crear el proyecto en Neon, en la región más cercana al público, y copiar la cadena _pooled_.
 2. Poner la lista real en `db/participants.json` y hacer commit.
-3. Aplicar el esquema y cargar los participantes desde la máquina local:
-   ```bash
-   DATABASE_URL='postgres://…' pnpm db:migrate
-   ```
-4. Subir el repo a GitHub e importarlo en Vercel. `vercel.json` ya define la instalación, el build y
+3. Subir el repo a GitHub y hacer la configuración de §4.1.
+4. Aplicar el esquema y cargar los participantes: _Actions → Migraciones (producción) → Run
+   workflow_ desde `main`, escribir `migrar` y aprobar el job. Si hiciera falta hacerlo desde la
+   máquina local, poner `DATABASE_URL` en `.env` (nunca en la línea de comandos) y ejecutar
+   `pnpm db:migrate`.
+5. Importar el repo en Vercel. `vercel.json` ya define la instalación, el build y
    la carpeta de salida.
-5. Definir las variables de §4 en _Production_. _Preview_ solo si se usa una base aparte.
-6. Desplegar y comprobar:
+6. Definir las variables de §4 en _Production_. _Preview_ solo si se usa una base aparte.
+7. Desplegar y comprobar:
    - `GET /api/participants` devuelve la lista y una cookie `vid` con `Secure`;
    - `/admin` pide la contraseña y, tras entrar, muestra el ranking;
    - `curl -I` de `/` incluye `Content-Security-Policy`.
-7. Borrar los votos de prueba antes de abrir la feria. En la consola SQL de Neon:
+8. Borrar los votos de prueba antes de abrir la feria. En la consola SQL de Neon:
    `delete from votes;`
 
 **Riesgo conocido:** el lockfile es de pnpm 12. Si Vercel falla al instalar, definir
@@ -76,10 +101,16 @@ Si falta una variable o es débil, la función falla al arrancar y no queda abie
 
 ### Actualizar una versión
 
-1. Merge a `main`: Vercel despliega solo.
-2. Si hay migraciones nuevas, ejecutar `pnpm db:migrate` contra Neon **antes** del merge, siempre que
-   sean compatibles con la versión anterior.
-3. Repetir las comprobaciones del paso 6.
+1. Si hay migraciones nuevas, lanzar el workflow _Migraciones (producción)_ **antes** del merge,
+   siempre que sean compatibles con la versión anterior. El workflow corre desde `main`, así que la
+   migración llega a `main` en un PR propio, previo al del código que la usa.
+2. Merge a `main`: Vercel despliega solo.
+3. release-please mantiene abierto un PR de release; al mergearlo se crea la etiqueta `vX.Y.Z` y el
+   `CHANGELOG.md`.
+4. Repetir las comprobaciones del paso 7.
+
+**Sin verificar:** `scripts/migrate.ts` contra un Neon real (solo se probó con PGlite) y el workflow
+en GitHub (el repo aún no tiene remoto). Se comprueban en el primer despliegue.
 
 ## 6. Respaldo y restauración
 
@@ -103,6 +134,7 @@ con ella.
 
 ## Historial
 
-| Versión | Fecha      | Autor        | Cambio           |
-| ------- | ---------- | ------------ | ---------------- |
-| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial |
+| Versión | Fecha      | Autor        | Cambio                                                              |
+| ------- | ---------- | ------------ | ------------------------------------------------------------------- |
+| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial                                                    |
+| 0.2.0   | 2026-12-04 | Danild Pérez | Configuración de GitHub, migraciones desde Actions y release-please |

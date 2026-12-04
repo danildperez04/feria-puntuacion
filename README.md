@@ -54,7 +54,8 @@ pnpm build
 
 Las pruebas unitarias están junto al código (`server/*.spec.ts`) y las de la API completa, contra
 PGlite, en `test/api.e2e.spec.ts`. El CI (`.github/workflows/ci.yml`) ejecuta todo en cada push a
-`main` y en cada PR.
+`main` y en cada PR, y valida con commitlint los commits y el título del PR. Los hooks locales
+(husky) validan el mensaje de cada commit y formatean los archivos preparados.
 
 ## Asistentes de IA
 
@@ -73,12 +74,12 @@ borra nada, así que un participante con votos nunca pierde su historial.
 Vercel (páginas y API) + Neon (Postgres). Los pasos, las variables de entorno y los respaldos están en
 [`docs/11-guia-despliegue.md`](docs/11-guia-despliegue.md). Resumen:
 
-```bash
-DATABASE_URL='postgres://…' pnpm db:migrate   # esquema + participantes en Neon
-```
-
-Después, importar el repo en Vercel con `DATABASE_URL`, `ADMIN_PASSWORD`, `COOKIE_SECRET` y
-`APP_TIMEZONE`.
+- Las migraciones y los participantes se aplican en Neon con el workflow manual _Migraciones
+  (producción)_, que exige aprobación (ADR-0010).
+- Vercel despliega solo cada merge a `main`, con `DATABASE_URL`, `ADMIN_PASSWORD`, `COOKIE_SECRET` y
+  `APP_TIMEZONE` como variables del proyecto.
+- release-please versiona y escribe el `CHANGELOG.md`; Dependabot mantiene las dependencias
+  (ADR-0009).
 
 ## Seguridad
 

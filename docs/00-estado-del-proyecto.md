@@ -75,11 +75,13 @@
 | ¿Una nota o varios criterios?                                               | Organización | 11 dic       |
 | ¿Se implementa abrir y cerrar la votación (HU-09)?                          | Danild Pérez | 12 dic       |
 | Idioma de los comentarios del código (hoy inglés; el playbook dice español) | Danild Pérez | 11 dic       |
+| Aprobar ADR-0009 (flujo de git) y ADR-0010 (migraciones desde Actions)      | Danild Pérez | 11 dic       |
 
 ## 6. Próximos pasos
 
 1. Revisar esta documentación.
-2. Crear el repositorio en GitHub, el proyecto en Neon y el proyecto en Vercel; desplegar.
+2. Crear el repositorio público en GitHub con la configuración de `11-guia-despliegue.md` §4.1, el
+   proyecto en Neon y el proyecto en Vercel; desplegar.
 3. Enviar el checklist de preguntas a la organización.
 4. Hacer el UAT del Sprint 1 con la organización (`15-checklist-uat-s1.md`).
 

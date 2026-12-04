@@ -56,7 +56,7 @@ Cada defecto se registra como issue `tipo:bug` en GitHub cuando exista el reposi
 - **Observaciones:**
 - **Valida:** nombre y cargo de la persona de la fundación, y fecha.
 
-Al terminar hay que borrar los votos de prueba (`11-guia-despliegue.md` §5, paso 7).
+Al terminar hay que borrar los votos de prueba (`11-guia-despliegue.md` §5, paso 8).
 
 ## Historial
 

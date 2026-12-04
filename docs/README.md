@@ -51,7 +51,7 @@ se recuperan con su número original.
 | #   | Documento                   | Dónde queda cubierto                                             |
 | --- | --------------------------- | ---------------------------------------------------------------- |
 | 04  | Plan Scrum                  | Sprints en `03` §3 y `00` §2; definición de terminado en `03` §4 |
-| 05  | Versionado, commits y ramas | Conventional Commits, como en el resto de `~/Dev`                |
+| 05  | Versionado, commits y ramas | ADR-0009, `commitlint.config.mjs` y `AGENTS.md` §6               |
 | 08  | Plan de desarrollo          | Plan en `~/Dev/plans/feria-puntuacion/`                          |
 | 09  | Matriz de trazabilidad      | `00` §3                                                          |
 | 16  | Sistema de diseño           | Comentario de cabecera de `src/styles.css`                       |

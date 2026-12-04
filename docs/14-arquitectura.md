@@ -1,6 +1,6 @@
 # Arquitectura — Feria de cooperativas: sistema de puntuación
 
-**Versión:** 0.2.0
+**Versión:** 0.3.0
 **Fecha:** 2026-12-04
 **Autor:** Danild Pérez
 
@@ -141,16 +141,18 @@ compila los `.ts` del navegador. Ver ADR-0007.
 
 ## 7. Decisiones
 
-| ADR                                                  | Decisión                                                      |
-| ---------------------------------------------------- | ------------------------------------------------------------- |
-| [0001](adr/0001-stack-vercel-hono-neon.md)           | Stack: Vercel (Vite + Hono) y Neon Postgres                   |
-| [0002](adr/0002-identidad-votante-cookie-firmada.md) | Identidad del votante con token anónimo en cookie firmada     |
-| [0003](adr/0003-ranking-promedio-bayesiano.md)       | Ranking con promedio bayesiano                                |
-| [0004](adr/0004-autenticacion-admin.md)              | Autenticación del admin con contraseña única y cookie firmada |
-| [0005](adr/0005-proteccion-csrf.md)                  | Protección CSRF con mismo origen y JSON obligatorio           |
-| [0006](adr/0006-pglite-desarrollo-y-pruebas.md)      | PGlite para desarrollo local y pruebas                        |
-| [0007](adr/0007-typescript-y-convenciones.md)        | TypeScript estricto y convenciones del playbook               |
-| [0008](adr/0008-limites-de-los-agentes.md)           | Límites de los agentes de IA y chequeo de decisiones en CI    |
+| ADR                                                  | Decisión                                                              |
+| ---------------------------------------------------- | --------------------------------------------------------------------- |
+| [0001](adr/0001-stack-vercel-hono-neon.md)           | Stack: Vercel (Vite + Hono) y Neon Postgres                           |
+| [0002](adr/0002-identidad-votante-cookie-firmada.md) | Identidad del votante con token anónimo en cookie firmada             |
+| [0003](adr/0003-ranking-promedio-bayesiano.md)       | Ranking con promedio bayesiano                                        |
+| [0004](adr/0004-autenticacion-admin.md)              | Autenticación del admin con contraseña única y cookie firmada         |
+| [0005](adr/0005-proteccion-csrf.md)                  | Protección CSRF con mismo origen y JSON obligatorio                   |
+| [0006](adr/0006-pglite-desarrollo-y-pruebas.md)      | PGlite para desarrollo local y pruebas                                |
+| [0007](adr/0007-typescript-y-convenciones.md)        | TypeScript estricto y convenciones del playbook                       |
+| [0008](adr/0008-limites-de-los-agentes.md)           | Límites de los agentes de IA y chequeo de decisiones en CI            |
+| [0009](adr/0009-flujo-git-y-versionado.md)           | Flujo de git con solo `main`, commitlint, release-please y Dependabot |
+| [0010](adr/0010-migraciones-desde-actions.md)        | Migraciones de producción desde Actions con aprobación                |
 
 ## 8. Dependencias
 
@@ -158,22 +160,26 @@ Toda dependencia de `package.json` está en esta tabla con el ADR que la justifi
 `pnpm check:decisions` falla en el CI si falta alguna, si sobra alguna o si el ADR citado no
 existe (ADR-0008). Añadir una dependencia requiere la aprobación del responsable del proyecto.
 
-| Paquete                    | Uso                                                    | Justificación |
-| -------------------------- | ------------------------------------------------------ | ------------- |
-| `hono`                     | Framework de la API                                    | ADR-0001      |
-| `@neondatabase/serverless` | Driver de Postgres para Neon en la Vercel Function     | ADR-0001      |
-| `@hono/node-server`        | Servir la app Hono en Node en el entorno local         | ADR-0006      |
-| `@electric-sql/pglite`     | Postgres embebido para desarrollo local y pruebas      | ADR-0006      |
-| `vite`                     | Servidor de desarrollo y build de las páginas          | ADR-0001      |
-| `vitest`                   | Pruebas unitarias y de la API                          | ADR-0007      |
-| `typescript`               | Comprobación de tipos (`pnpm typecheck`), fijado 6.0.3 | ADR-0007      |
-| `@types/node`              | Tipos de Node para el código de servidor               | ADR-0007      |
-| `eslint`                   | Lint                                                   | ADR-0007      |
-| `@eslint/js`               | Reglas recomendadas de ESLint                          | ADR-0007      |
-| `typescript-eslint`        | Reglas de ESLint para TypeScript                       | ADR-0007      |
-| `globals`                  | Variables globales de Node y navegador para ESLint     | ADR-0007      |
-| `eslint-config-prettier`   | Desactiva reglas de ESLint que chocan con Prettier     | ADR-0007      |
-| `prettier`                 | Formato del código y la documentación                  | ADR-0007      |
+| Paquete                           | Uso                                                    | Justificación |
+| --------------------------------- | ------------------------------------------------------ | ------------- |
+| `hono`                            | Framework de la API                                    | ADR-0001      |
+| `@neondatabase/serverless`        | Driver de Postgres para Neon en la Vercel Function     | ADR-0001      |
+| `@hono/node-server`               | Servir la app Hono en Node en el entorno local         | ADR-0006      |
+| `@electric-sql/pglite`            | Postgres embebido para desarrollo local y pruebas      | ADR-0006      |
+| `vite`                            | Servidor de desarrollo y build de las páginas          | ADR-0001      |
+| `vitest`                          | Pruebas unitarias y de la API                          | ADR-0007      |
+| `typescript`                      | Comprobación de tipos (`pnpm typecheck`), fijado 6.0.3 | ADR-0007      |
+| `@types/node`                     | Tipos de Node para el código de servidor               | ADR-0007      |
+| `eslint`                          | Lint                                                   | ADR-0007      |
+| `@eslint/js`                      | Reglas recomendadas de ESLint                          | ADR-0007      |
+| `typescript-eslint`               | Reglas de ESLint para TypeScript                       | ADR-0007      |
+| `globals`                         | Variables globales de Node y navegador para ESLint     | ADR-0007      |
+| `eslint-config-prettier`          | Desactiva reglas de ESLint que chocan con Prettier     | ADR-0007      |
+| `prettier`                        | Formato del código y la documentación                  | ADR-0007      |
+| `@commitlint/cli`                 | Valida los mensajes de commit y el título del PR       | ADR-0009      |
+| `@commitlint/config-conventional` | Reglas base de Conventional Commits                    | ADR-0009      |
+| `husky`                           | Hooks locales de git (`commit-msg`, `pre-commit`)      | ADR-0009      |
+| `lint-staged`                     | ESLint y Prettier sobre los archivos preparados        | ADR-0009      |
 
 ## Historial
 
@@ -181,3 +187,4 @@ existe (ADR-0008). Añadir una dependencia requiere la aprobación del responsab
 | ------- | ---------- | ------------ | -------------------------------------------------------- |
 | 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial                                         |
 | 0.2.0   | 2026-12-04 | Danild Pérez | Migración a TypeScript; §8 Dependencias; ADR 0007 y 0008 |
+| 0.3.0   | 2026-12-04 | Danild Pérez | Herramientas de commits y workflows; ADR 0009 y 0010     |

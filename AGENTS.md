@@ -109,7 +109,13 @@ pnpm build
 
 ## 6. Git
 
-- Conventional Commits en inglés. Commits pequeños, uno por cambio lógico.
+- Solo `main` (ADR-0009): una rama corta por historia (`feature/hu-XX-<slug>`), PR a `main` con
+  squash. No apilar ramas.
+- Conventional Commits en inglés con **alcance obligatorio** de `commitlint.config.mjs`
+  (`feat(vote): …`). Los hooks de husky lo validan en cada commit; no se saltan con `--no-verify`.
+- Commits pequeños, uno por cambio lógico.
+- Las migraciones de producción se aplican solo con el workflow _Migraciones (producción)_, que
+  aprueba la persona responsable (ADR-0010). El agente nunca usa una `DATABASE_URL` de producción.
 - Commits locales sí; `git push` y PR no: los hace la persona responsable.
 - Los planes de trabajo no van en el repo: se guardan en
   `~/Dev/plans/feria-puntuacion/AAAA-MM-DD-<slug>.md`.
