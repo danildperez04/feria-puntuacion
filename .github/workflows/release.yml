@@ -25,7 +25,7 @@ jobs:
       pull-requests: write # release PR
       issues: write # autorelease labels
     steps:
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           # Fine-grained PAT (secret RELEASE_PLEASE_TOKEN): a PR opened with GITHUB_TOKEN
           # does not trigger CI, so the release PR would have no checks. Setup: docs/11 §3.
