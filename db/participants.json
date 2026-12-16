@@ -1,10 +1,154 @@
 [
-  { "name": "Cooperativa Láctea San Isidro", "type": "cooperativa" },
-  { "name": "Cooperativa Los Laureles", "type": "cooperativa" },
-  { "name": "Cooperativa Agropecuaria El Rodeo", "type": "cooperativa" },
-  { "name": "Cooperativa de Mujeres Lecheras La Esperanza", "type": "cooperativa" },
-  { "name": "Miel La Colmena", "type": "emprendimiento" },
-  { "name": "Café Las Brumas", "type": "emprendimiento" },
-  { "name": "Rosquillas Doña Tere", "type": "emprendimiento" },
-  { "name": "Dulces de Leche El Portal", "type": "emprendimiento" }
+  {
+    "name": "Cooperativa de Servicios Agropecuarios Fuente de Bendición 25 Nov. (COOSERVIAPEC)",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Emely Gissette López Moncada",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Yesibelkys Castellón",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Martha Liliam",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Claudia Isabel Guzmán Guillén",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Olivia Cruz",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Claradelia Sánchez Estrada",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Sandra Estrada Gutiérrez",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Ana Rachel Montoya Espinoza",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Guisella Cleotilde Izaguirre",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Guadalupe Espinoza Cruz",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Cooperativa de Lácteos Renacer de Palacagüina, R.L. (COOLARPA)",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Ninoska Zorayda Moncada",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Anacleta Martínez",
+    "type": "cooperativa"
+  },
+  {
+    "name": "María de los Ángeles Pérez",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Santiago Pérez",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Mayra del Socorro Montenegro",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Mayra Auxiliadora Valladares Vargas",
+    "type": "cooperativa"
+  },
+  {
+    "name": "María de Jesús Ruiz Poveda (Sobrino Félix)",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Mayra Tercero",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Indira Ramírez",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Mayra Estela Videa Videa",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Wendy Areli",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Esmeralda Moreno",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Ariel Pinell",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Las Cabritas",
+    "type": "cooperativa"
+  },
+  {
+    "name": "José Leonel Velásquez",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Dora Cristina Iglesias",
+    "type": "cooperativa"
+  },
+  {
+    "name": "Guayaba Martínez",
+    "type": "emprendimiento"
+  },
+  {
+    "name": "ITAM Cosmetic",
+    "type": "emprendimiento"
+  },
+  {
+    "name": "Dulcería López Merlo",
+    "type": "emprendimiento"
+  },
+  {
+    "name": "Turismo",
+    "type": "emprendimiento"
+  },
+  {
+    "name": "Artesanías Eneki",
+    "type": "emprendimiento"
+  },
+  {
+    "name": "Panadería Lupita",
+    "type": "emprendimiento"
+  },
+  {
+    "name": "Delipostres Nelmary",
+    "type": "emprendimiento"
+  },
+  {
+    "name": "Creaciones Rosarito",
+    "type": "emprendimiento"
+  },
+  {
+    "name": "Polar Buble",
+    "type": "emprendimiento"
+  },
+  {
+    "name": "Cotucproma",
+    "type": "emprendimiento"
+  }
 ]

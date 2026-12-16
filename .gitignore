@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .data/
+# Original participant lists: personal data, never committed (public repo).
+db/private/
 .vercel/
 .env
 .env.*

@@ -1,8 +1,14 @@
+import { fileURLToPath } from 'node:url';
 import type { Hono } from 'hono';
 import { pgliteDb, type ClosableDb } from '../server/pglite.ts';
 import { migrate } from '../server/migrate.ts';
 import { seed } from '../server/seed.ts';
 import { createApp } from '../server/app.ts';
+
+/** Sample participants for tests; the real list (db/participants.json) can change any time. */
+export const PARTICIPANTS_FIXTURE = fileURLToPath(
+  new URL('./fixtures/participants.json', import.meta.url),
+);
 
 export const ADMIN_PASSWORD = 'test-admin-password-123';
 export const COOKIE_SECRET = 'test-cookie-secret-0123456789abcdef';
@@ -11,7 +17,7 @@ export const ORIGIN = 'http://localhost';
 export async function setup(): Promise<{ db: ClosableDb; app: Hono }> {
   const db = await pgliteDb();
   await migrate(db);
-  await seed(db);
+  await seed(db, PARTICIPANTS_FIXTURE);
   const app = createApp({
     db,
     adminPassword: ADMIN_PASSWORD,

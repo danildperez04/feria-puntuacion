@@ -1,0 +1,10 @@
+[
+  { "name": "Cooperativa Láctea San Isidro", "type": "cooperativa" },
+  { "name": "Cooperativa Los Laureles", "type": "cooperativa" },
+  { "name": "Cooperativa Agropecuaria El Rodeo", "type": "cooperativa" },
+  { "name": "Cooperativa de Mujeres Lecheras La Esperanza", "type": "cooperativa" },
+  { "name": "Miel La Colmena", "type": "emprendimiento" },
+  { "name": "Café Las Brumas", "type": "emprendimiento" },
+  { "name": "Rosquillas Doña Tere", "type": "emprendimiento" },
+  { "name": "Dulces de Leche El Portal", "type": "emprendimiento" }
+]
