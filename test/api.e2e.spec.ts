@@ -11,7 +11,11 @@ import {
   COOKIE_SECRET,
   type Client,
 } from './helpers.ts';
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createApp } from '../server/app.ts';
+import { seed } from '../server/seed.ts';
 import type { ClosableDb } from '../server/pglite.ts';
 import type { Ranking } from '../server/ranking.ts';
 
@@ -300,5 +304,36 @@ describe('admin', () => {
     expect(lines[1]).toMatch(
       /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},Cooperativa Láctea San Isidro,cooperativa,5,[A-Za-z0-9_-]{8}$/,
     );
+  });
+});
+
+describe('carga de participantes (PT-13)', () => {
+  it('oculta a quien ya no está en la lista y conserva sus votos', async () => {
+    const voter = client(app);
+    const { participants: list } = await participants(voter);
+    const removed = at(list, 0);
+    await voter.post('/api/votes', { participantId: removed.id, score: 4 });
+
+    const dir = await mkdtemp(join(tmpdir(), 'participants-'));
+    const file = join(dir, 'participants.json');
+    const kept = list.slice(1).map(({ name, type }) => ({ name, type }));
+    await writeFile(file, JSON.stringify(kept));
+    await seed(db, file);
+
+    const after = await participants(client(app));
+    expect(after.participants.map((p) => p.name)).not.toContain(removed.name);
+    expect(after.participants).toHaveLength(list.length - 1);
+    const [votes] = await db.query<{ n: number }>(
+      'select count(*)::int as n from votes where participant_id = $1',
+      [removed.id],
+    );
+    expect(votes?.n).toBe(1);
+  });
+
+  it('carga la lista real de db/participants.json sin errores', async () => {
+    const count = await seed(db);
+    const { participants: list } = await participants(client(app));
+    expect(list).toHaveLength(count);
+    expect(count).toBeGreaterThan(0);
   });
 });
