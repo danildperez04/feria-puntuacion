@@ -10,7 +10,7 @@ import {
 const REFRESH_MS = 15_000;
 const PAGE_SIZE = 25;
 const TYPE_ONE: Record<ParticipantType, string> = {
-  cooperativa: 'Cooperativa láctea',
+  cooperativa: 'Productor lácteo',
   emprendimiento: 'Emprendimiento',
 };
 

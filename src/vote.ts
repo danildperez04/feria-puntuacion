@@ -9,11 +9,11 @@ import {
 
 const LABELS = ['Malo', 'Regular', 'Bueno', 'Muy bueno', 'Excelente'];
 const TYPE_GROUP: Record<ParticipantType, string> = {
-  cooperativa: 'Cooperativas lácteas',
+  cooperativa: 'Productores lácteos',
   emprendimiento: 'Emprendimientos',
 };
 const TYPE_ONE: Record<ParticipantType, string> = {
-  cooperativa: 'Cooperativa láctea',
+  cooperativa: 'Productor lácteo',
   emprendimiento: 'Emprendimiento',
 };
 
