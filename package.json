@@ -16,7 +16,8 @@
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.ts",
     "check:decisions": "node scripts/check-decisions.ts",
     "prepare": "husky",
-    "check:api-build": "node scripts/check-api-build.ts"
+    "check:api-build": "node scripts/check-api-build.ts",
+    "participants:import": "node scripts/import-participants.ts"
   },
   "engines": {
     "node": ">=24"
