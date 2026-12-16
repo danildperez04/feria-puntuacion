@@ -8,22 +8,22 @@
 
 ## 1. Términos de negocio
 
-| Término             | Definición                                                                  | Nombre en el código                 |
-| ------------------- | --------------------------------------------------------------------------- | ----------------------------------- |
-| Feria               | Evento del 18 de diciembre de 2026 donde se exponen y prueban los productos | —                                   |
-| Participante        | Cooperativa o emprendimiento que expone en la feria y recibe puntuaciones   | `participant`, tabla `participants` |
-| Cooperativa láctea  | Participante de tipo cooperativa                                            | `type = 'cooperativa'`              |
-| Emprendimiento      | Participante que no es cooperativa láctea                                   | `type = 'emprendimiento'`           |
-| Votante             | Persona del público que puntúa. Es anónima y se identifica por su teléfono  | `voter`, `voter_id`                 |
-| Voto / puntuación   | Nota que un votante da a un participante                                    | `vote`, tabla `votes`               |
-| Nota                | Valor entero del 1 (Malo) al 5 (Excelente)                                  | `score`                             |
-| Admin / organizador | Persona de la fundación que entra al panel                                  | `admin`                             |
-| Panel               | Página de administración con el ranking y los votos                         | `admin.html`                        |
-| Ranking             | Lista de participantes ordenada por puntaje                                 | `ranking`                           |
-| Puntaje             | Promedio bayesiano que ordena el ranking (ADR-0003)                         | `bayes`                             |
-| Promedio            | Media simple de las notas de un participante                                | `avg`                               |
-| Distribución        | Cuántos votos de cada nota (1 a 5) recibió un participante                  | `dist`                              |
-| Participante activo | Participante visible y votable; inactivo es retirado sin borrar sus votos   | `active`                            |
+| Término             | Definición                                                                     | Nombre en el código                 |
+| ------------------- | ------------------------------------------------------------------------------ | ----------------------------------- |
+| Feria               | Evento del 18 de diciembre de 2026 donde se exponen y prueban los productos    | —                                   |
+| Participante        | Cooperativa o emprendimiento que expone en la feria y recibe puntuaciones      | `participant`, tabla `participants` |
+| Productor lácteo    | Participante de la lista «Participantes lácteos» (cooperativa, MiPYME o grupo) | `type = 'cooperativa'`              |
+| Emprendimiento      | Participante de la lista «Emprendimientos feria»                               | `type = 'emprendimiento'`           |
+| Votante             | Persona del público que puntúa. Es anónima y se identifica por su teléfono     | `voter`, `voter_id`                 |
+| Voto / puntuación   | Nota que un votante da a un participante                                       | `vote`, tabla `votes`               |
+| Nota                | Valor entero del 1 (Malo) al 5 (Excelente)                                     | `score`                             |
+| Admin / organizador | Persona de la fundación que entra al panel                                     | `admin`                             |
+| Panel               | Página de administración con el ranking y los votos                            | `admin.html`                        |
+| Ranking             | Lista de participantes ordenada por puntaje                                    | `ranking`                           |
+| Puntaje             | Promedio bayesiano que ordena el ranking (ADR-0003)                            | `bayes`                             |
+| Promedio            | Media simple de las notas de un participante                                   | `avg`                               |
+| Distribución        | Cuántos votos de cada nota (1 a 5) recibió un participante                     | `dist`                              |
+| Participante activo | Participante visible y votable; inactivo es retirado sin borrar sus votos      | `active`                            |
 
 ## 2. Términos técnicos
 

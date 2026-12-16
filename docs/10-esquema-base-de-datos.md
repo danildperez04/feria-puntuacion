@@ -71,7 +71,8 @@ erDiagram
 
 ### 2.1 `participants`
 
-Cooperativas y emprendimientos que se pueden puntuar. Se cargan desde `db/participants.json`.
+Productores lácteos y emprendimientos que se pueden puntuar. Se cargan desde `db/participants.json`,
+generado desde el CSV de la organización (ADR-0012). Quien sale de la lista queda con `active = false`.
 
 | Columna      | Tipo      | Nulo | Descripción                                                                             |
 | ------------ | --------- | ---- | --------------------------------------------------------------------------------------- |
@@ -128,8 +129,8 @@ migración simple.
 
 | Columna             | Valor            | Significado                                |
 | ------------------- | ---------------- | ------------------------------------------ |
-| `participants.type` | `cooperativa`    | Cooperativa láctea                         |
-| `participants.type` | `emprendimiento` | Otro emprendimiento de la feria            |
+| `participants.type` | `cooperativa`    | Productor lácteo («Participantes lácteos») |
+| `participants.type` | `emprendimiento` | Emprendimiento («Emprendimientos feria»)   |
 | `votes.score`       | 1 a 5            | Malo, Regular, Bueno, Muy bueno, Excelente |
 
 ## 4. Relaciones y reglas de borrado

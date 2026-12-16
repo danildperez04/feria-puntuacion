@@ -64,10 +64,18 @@ Quien use un asistente de código (Claude, Cursor, Copilot…) debe hacer que le
 
 ## Participantes
 
-Edita `db/participants.json` con la lista real. Cada elemento lleva `name`, `type` (`cooperativa` o
-`emprendimiento`) y, si hace falta, `"active": false` para ocultarlo. El orden del archivo es el
-orden de la lista. Luego ejecuta `pnpm db:migrate`. Los nombres existentes se actualizan y no se
-borra nada, así que un participante con votos nunca pierde su historial.
+La lista de la organización (CSV) va en `db/private/`, que git ignora porque tiene datos
+personales: el repositorio es público (ADR-0012).
+
+```bash
+pnpm participants:import [db/private/lista.csv]   # regenera db/participants.json
+```
+
+Del CSV solo salen el nombre visible (columna «Emprendimiento o persona», o la persona responsable si
+está vacía) y el grupo según «Lista de origen»: «Participantes lácteos» → productores lácteos
+(`cooperativa`) y «Emprendimientos feria» → emprendimientos. El orden del archivo es el orden de la
+lista. `pnpm dev` y el workflow de migraciones cargan `db/participants.json`: los nombres existentes
+se actualizan y quien ya no está en la lista se oculta (`active = false`) sin borrar sus votos.
 
 ## Despliegue
 

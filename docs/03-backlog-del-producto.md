@@ -98,8 +98,9 @@ Tareas técnicas del Sprint 2 (no son historias):
 
 **HU-08**
 
-- Editar `db/participants.json` y ejecutar `pnpm db:migrate` agrega los nuevos participantes y
-  actualiza los existentes, sin borrar votos.
+- Regenerar `db/participants.json` desde el CSV (`pnpm participants:import`) y aplicar el workflow
+  de migraciones agrega los nuevos participantes, actualiza los existentes y oculta a quien ya no
+  está en la lista, sin borrar votos.
 - Un archivo con tipos inválidos o nombres duplicados se rechaza con un mensaje claro.
 
 **HU-09**

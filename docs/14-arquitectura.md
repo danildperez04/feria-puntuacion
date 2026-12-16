@@ -121,7 +121,9 @@ api/index.ts               entrada de la Vercel Function
 server/                    app Hono, adaptadores de BD, migraciones, seed, ranking, CSV
 server/*.spec.ts           pruebas unitarias, junto al código
 db/migrations/             migraciones SQL
-db/participants.json       lista de participantes
+db/participants.json       lista pública de participantes (generada, ADR-0012)
+db/private/                 CSV original de la organización; git lo ignora (datos personales)
+test/fixtures/             participantes de ejemplo para las pruebas
 src/                       TypeScript y CSS de las páginas (tsconfig propio, DOM)
 index.html, admin.html     páginas de entrada de Vite
 scripts/dev.ts             entorno local (API + PGlite + Vite)
@@ -158,6 +160,7 @@ Vercel compila cada `.ts` de la función a `.js` por separado y no cambia las ru
 | [0009](adr/0009-flujo-git-y-versionado.md)           | Flujo de git con solo `main`, commitlint, release-please y Dependabot |
 | [0010](adr/0010-migraciones-desde-actions.md)        | Migraciones de producción desde Actions con aprobación                |
 | [0011](adr/0011-imports-ts-en-vercel.md)             | Reescritura de imports `.ts` para la función de Vercel y prueba en CI |
+| [0012](adr/0012-lista-de-participantes-desde-csv.md) | Lista de participantes desde el CSV de la organización                |
 
 ## 8. Dependencias
 

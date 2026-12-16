@@ -36,29 +36,30 @@
 
 ## 4. Casos críticos
 
-| ID    | Caso                                                                                 | Cubre           | Nivel                  |
-| ----- | ------------------------------------------------------------------------------------ | --------------- | ---------------------- |
-| PT-01 | Un solo voto de 5 no supera a 80 votos con promedio 4,8                              | RN-06           | Unitaria               |
-| PT-02 | Sin votos: al final, sin posición; feria vacía sin errores                           | RN-06           | Unitaria               |
-| PT-03 | Segundo voto del mismo votante al mismo participante → 409; otro votante sí puede    | RN-01           | Integración            |
-| PT-04 | Notas 0, 6, 4,5, `"5"` y sin participante → 400                                      | RN-02           | Integración            |
-| PT-05 | Participante inexistente o inactivo → 404                                            | RN-03           | Integración            |
-| PT-06 | Votar sin cookie `vid` o con una firma falsa → 401                                   | RN-01, ADR-0002 | Integración            |
-| PT-07 | Origen ajeno o vacío → 403; `Content-Type` no JSON → 415                             | RNF-02          | Integración            |
-| PT-08 | Rutas de admin sin sesión → 401; la cookie del votante no sirve como sesión de admin | RN-05           | Integración            |
-| PT-09 | 10 fallos de login desde una IP → 429; otra IP no queda afectada                     | RNF-04          | Integración            |
-| PT-10 | El ranking por API refleja votos, promedio, distribución y posiciones                | RF-05           | Integración            |
-| PT-11 | Lista de votos con filtro y paginación; parámetros inválidos → 400                   | RF-06           | Integración            |
-| PT-12 | El CSV lleva BOM, CRLF, escapa comillas y comas y neutraliza `= + - @`               | RF-07           | Unitaria e integración |
-| PT-13 | `participants.json` con un tipo inválido o nombres duplicados se rechaza             | RF-10           | Unitaria               |
-| PT-14 | La API no arranca con `ADMIN_PASSWORD` o `COOKIE_SECRET` débiles                     | RNF-01          | Integración            |
-| PT-15 | Las respuestas llevan `Cache-Control: no-store`, `nosniff` y CSP                     | RNF-01          | Integración            |
-| PT-16 | Login correcto → sesión; cerrar sesión la invalida                                   | RF-04           | Integración            |
+| ID    | Caso                                                                                                                          | Cubre           | Nivel                  |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------------------- |
+| PT-01 | Un solo voto de 5 no supera a 80 votos con promedio 4,8                                                                       | RN-06           | Unitaria               |
+| PT-02 | Sin votos: al final, sin posición; feria vacía sin errores                                                                    | RN-06           | Unitaria               |
+| PT-03 | Segundo voto del mismo votante al mismo participante → 409; otro votante sí puede                                             | RN-01           | Integración            |
+| PT-04 | Notas 0, 6, 4,5, `"5"` y sin participante → 400                                                                               | RN-02           | Integración            |
+| PT-05 | Participante inexistente o inactivo → 404                                                                                     | RN-03           | Integración            |
+| PT-06 | Votar sin cookie `vid` o con una firma falsa → 401                                                                            | RN-01, ADR-0002 | Integración            |
+| PT-07 | Origen ajeno o vacío → 403; `Content-Type` no JSON → 415                                                                      | RNF-02          | Integración            |
+| PT-08 | Rutas de admin sin sesión → 401; la cookie del votante no sirve como sesión de admin                                          | RN-05           | Integración            |
+| PT-09 | 10 fallos de login desde una IP → 429; otra IP no queda afectada                                                              | RNF-04          | Integración            |
+| PT-10 | El ranking por API refleja votos, promedio, distribución y posiciones                                                         | RF-05           | Integración            |
+| PT-11 | Lista de votos con filtro y paginación; parámetros inválidos → 400                                                            | RF-06           | Integración            |
+| PT-12 | El CSV lleva BOM, CRLF, escapa comillas y comas y neutraliza `= + - @`                                                        | RF-07           | Unitaria e integración |
+| PT-13 | `participants.json` inválido se rechaza; el CSV solo aporta nombre y grupo; quien sale de la lista se oculta sin perder votos | RF-10           | Unitaria e integración |
+| PT-14 | La API no arranca con `ADMIN_PASSWORD` o `COOKIE_SECRET` débiles                                                              | RNF-01          | Integración            |
+| PT-15 | Las respuestas llevan `Cache-Control: no-store`, `nosniff` y CSP                                                              | RNF-01          | Integración            |
+| PT-16 | Login correcto → sesión; cerrar sesión la invalida                                                                            | RF-04           | Integración            |
 
 ## 5. Datos de prueba
 
 - Cada prueba de integración crea un **PGlite en memoria nuevo**, aplica las migraciones y carga
-  `db/participants.json` (8 participantes de ejemplo). No hay estado compartido entre pruebas.
+  `test/fixtures/participants.json` (8 participantes de ejemplo), no la lista real. Una prueba aparte
+  comprueba que `db/participants.json` carga sin errores. No hay estado compartido entre pruebas.
 - En local, `pnpm dev` usa `.data/pglite`. Para empezar de cero: `rm -rf .data`.
 - Las pruebas nunca tocan Neon.
 

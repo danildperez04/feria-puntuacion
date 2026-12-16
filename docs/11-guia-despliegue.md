@@ -82,7 +82,8 @@ PR desde forks no reciben secretos (el CI solo usa `pull_request` y permisos de 
 ### Primera vez
 
 1. Crear el proyecto en Neon, en la región más cercana al público, y copiar la cadena _pooled_.
-2. Poner la lista real en `db/participants.json` y hacer commit.
+2. Poner el CSV de la organización en `db/private/`, ejecutar `pnpm participants:import`, revisar
+   `db/participants.json` y hacer commit (solo ese archivo: el CSV no se sube).
 3. Subir el repo a GitHub y hacer la configuración de §4.1.
 4. Aplicar el esquema y cargar los participantes: _Actions → Migraciones (producción) → Run
    workflow_ desde `main`, escribir `migrar` y aprobar el job. Si hiciera falta hacerlo desde la
