@@ -7,6 +7,7 @@ import { timingSafeEqual } from 'hono/utils/buffer';
 import type { Db } from './db.ts';
 import { rank, DEFAULT_M, type ScoreRow } from './ranking.ts';
 import { toCsv, formatDate } from './csv.ts';
+import { cleanName, isParticipantType, nameKey, type ParticipantType } from './participants.ts';
 
 const VOTER_COOKIE = 'vid';
 const ADMIN_COOKIE = 'adm';
@@ -32,6 +33,14 @@ export interface AppOptions {
 interface VoteRow {
   participantId: string;
   score: number;
+}
+
+interface AdminParticipantRow {
+  id: string;
+  name: string;
+  type: ParticipantType;
+  active: boolean;
+  hasVotes: boolean;
 }
 
 interface VoteListRow {
@@ -272,9 +281,60 @@ export function createApp({
        order by p.sort_order, p.name`,
     );
     const [voters] = await db.query<{ voters: number }>(
-      `select count(distinct voter_id)::int as voters from votes`,
+      `select count(distinct v.voter_id)::int as voters
+       from votes v join participants p on p.id = v.participant_id
+       where p.active`,
     );
     return c.json({ ...rank(rows, m), voters: voters?.voters ?? 0 });
+  });
+
+  // Participants can be added or hidden during the fair; nothing is ever deleted (ADR-0013).
+  app.get('/admin/participants', async (c) => {
+    const participants = await db.query<AdminParticipantRow>(
+      `select p.id, p.name, p.type, p.active,
+              exists (select 1 from votes v where v.participant_id = p.id) as "hasVotes"
+       from participants p
+       order by p.sort_order, p.name`,
+    );
+    return c.json({ participants });
+  });
+
+  app.post('/admin/participants', async (c) => {
+    const body = await readJson(c);
+    const name = cleanName(body?.name);
+    const type = body?.type;
+    if (name === null) return c.json({ error: 'invalid_name' }, 400);
+    if (!isParticipantType(type)) return c.json({ error: 'invalid_type' }, 400);
+    const existing = await db.query<{ name: string }>(`select name from participants`);
+    if (existing.some((p) => nameKey(p.name) === nameKey(name))) {
+      return c.json({ error: 'participant_exists' }, 409);
+    }
+    try {
+      const [created] = await db.query<AdminParticipantRow>(
+        `insert into participants (name, type, sort_order)
+         select $1, $2, coalesce(max(sort_order), -1) + 1 from participants
+         returning id, name, type, active, false as "hasVotes"`,
+        [name, type],
+      );
+      return c.json(created, 201);
+    } catch (err) {
+      // Two people adding the same name at once: the unique constraint decides.
+      if (hasCode(err, '23505')) return c.json({ error: 'participant_exists' }, 409);
+      throw err;
+    }
+  });
+
+  app.post('/admin/participants/:id/active', async (c) => {
+    const id = c.req.param('id');
+    const active = (await readJson(c))?.active;
+    if (!UUID.test(id)) return c.json({ error: 'invalid_participant' }, 400);
+    if (typeof active !== 'boolean') return c.json({ error: 'invalid_active' }, 400);
+    const [updated] = await db.query<{ id: string; active: boolean }>(
+      `update participants set active = $2 where id = $1 returning id, active`,
+      [id, active],
+    );
+    if (!updated) return c.json({ error: 'participant_not_found' }, 404);
+    return c.json(updated);
   });
 
   app.get('/admin/votes', async (c) => {

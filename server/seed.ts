@@ -4,11 +4,9 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { Db } from './db.ts';
+import { isParticipantType, NAME_MAX, type ParticipantType } from './participants.ts';
 
 const FILE = fileURLToPath(new URL('../db/participants.json', import.meta.url));
-
-export const PARTICIPANT_TYPES = ['cooperativa', 'emprendimiento'] as const;
-export type ParticipantType = (typeof PARTICIPANT_TYPES)[number];
 
 export interface ParticipantInput {
   name: string;
@@ -17,18 +15,14 @@ export interface ParticipantInput {
   sortOrder: number;
 }
 
-function isType(value: unknown): value is ParticipantType {
-  return PARTICIPANT_TYPES.includes(value as ParticipantType);
-}
-
 export function validateParticipants(list: unknown): ParticipantInput[] {
   if (!Array.isArray(list)) throw new Error('participants.json must be an array');
   const names = new Set<string>();
   return list.map((item: unknown, i) => {
     const p = (item ?? {}) as { name?: unknown; type?: unknown; active?: unknown };
     const name = typeof p.name === 'string' ? p.name.trim() : '';
-    if (!name || name.length > 120) throw new Error(`Participant ${i}: invalid name`);
-    if (!isType(p.type)) {
+    if (!name || name.length > NAME_MAX) throw new Error(`Participant ${i}: invalid name`);
+    if (!isParticipantType(p.type)) {
       throw new Error(`Participant ${i}: type must be cooperativa or emprendimiento`);
     }
     if (names.has(name)) throw new Error(`Participant ${i}: duplicated name "${name}"`);

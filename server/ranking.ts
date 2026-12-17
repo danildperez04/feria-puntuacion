@@ -4,7 +4,7 @@
 //   bayes = (v / (v + m)) * R + (m / (v + m)) * C
 //   R = participant average, v = participant votes,
 //   C = global average of all votes, m = confidence weight (votes).
-import type { ParticipantType } from './seed.ts';
+import type { ParticipantType } from './participants.ts';
 
 export const DEFAULT_M = 5;
 

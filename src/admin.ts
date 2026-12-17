@@ -2,6 +2,7 @@ import {
   api,
   byId,
   isApiError,
+  type AdminParticipant,
   type ParticipantType,
   type RankingResponse,
   type VotesResponse,
@@ -27,7 +28,7 @@ const next = byId<HTMLButtonElement>('next');
 
 let offset = 0;
 let timer: ReturnType<typeof setInterval> | undefined;
-let filterFilled = false;
+let peopleShown = ''; // last rendered list, to redraw only when it changes
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -116,15 +117,76 @@ function renderRanking(data: RankingResponse): void {
     );
   });
   byId('ranking').replaceChildren(...rows);
+}
 
-  if (!filterFilled) {
-    for (const r of [...data.ranking].sort((a, b) => a.name.localeCompare(b.name, 'es'))) {
-      const o = el('option', { text: r.name });
-      o.value = r.id;
-      filter.append(o);
+function renderFilter(people: AdminParticipant[]): void {
+  const keep = filter.value;
+  const options = people
+    .filter((p) => p.active || p.hasVotes)
+    .map((p) => {
+      const o = el('option', { text: p.active ? p.name : `${p.name} (oculto)` });
+      o.value = p.id;
+      return o;
+    });
+  filter.replaceChildren(...[...filter.options].slice(0, 1), ...options);
+  filter.value = options.some((o) => o.value === keep) ? keep : '';
+  if (filter.value !== keep) offset = 0;
+}
+
+function renderPeople(list: AdminParticipant[]): void {
+  const snapshot = JSON.stringify(list);
+  if (snapshot === peopleShown) return;
+  peopleShown = snapshot;
+  const people = [...list].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  const item = (p: AdminParticipant) => {
+    const button = el('button', {
+      className: 'ghost',
+      text: p.active ? 'Quitar' : 'Volver a mostrar',
+    });
+    button.type = 'button';
+    button.setAttribute('aria-label', `${button.textContent}: ${p.name}`);
+    button.addEventListener('click', () => void setActive(p, button));
+    return el(
+      'li',
+      {},
+      el('span', { className: 'n', text: p.name }, el('small', { text: TYPE_ONE[p.type] })),
+      button,
+    );
+  };
+  const active = people.filter((p) => p.active);
+  const hidden = people.filter((p) => !p.active);
+  byId('activeTitle').textContent = `En la votación (${active.length})`;
+  byId('activeList').replaceChildren(...active.map(item));
+  byId('hiddenTitle').textContent = `Ocultos (${hidden.length})`;
+  byId('hiddenList').replaceChildren(...hidden.map(item));
+  byId('hiddenBox').hidden = hidden.length === 0;
+  renderFilter(people);
+}
+
+function manageResult(message: string, error = ''): void {
+  byId('manageMsg').textContent = message;
+  byId('manageErr').textContent = error;
+}
+
+async function setActive(p: AdminParticipant, button: HTMLButtonElement): Promise<void> {
+  if (p.active && !confirm(`¿Quitar a «${p.name}» de la votación y del ranking?`)) return;
+  button.disabled = true;
+  manageResult('');
+  await guarded(async () => {
+    try {
+      await api(`/api/admin/participants/${p.id}/active`, {
+        method: 'POST',
+        body: { active: !p.active },
+      });
+    } catch (error) {
+      if (isApiError(error) && error.status === 401) throw error;
+      manageResult('', 'No se pudo guardar el cambio. Inténtalo de nuevo.');
+      return;
     }
-    filterFilled = true;
-  }
+    manageResult(p.active ? `Se quitó a «${p.name}».` : `«${p.name}» vuelve a estar en la lista.`);
+    await refresh();
+  });
+  button.disabled = false;
 }
 
 async function loadVotes(): Promise<void> {
@@ -159,9 +221,13 @@ async function loadVotes(): Promise<void> {
 }
 
 async function refresh(): Promise<void> {
-  const data = await api<RankingResponse>('/api/admin/ranking');
+  const [data, people] = await Promise.all([
+    api<RankingResponse>('/api/admin/ranking'),
+    api<{ participants: AdminParticipant[] }>('/api/admin/participants'),
+  ]);
   renderFigures(data);
   renderRanking(data);
+  renderPeople(people.participants);
   await loadVotes();
   byId('updated').textContent =
     `Actualizado a las ${new Date().toLocaleTimeString('es')}. Se actualiza cada 15 segundos.`;
@@ -222,6 +288,53 @@ byId('logout').addEventListener('click', async () => {
     view('login');
     passwordInput.focus();
   }
+});
+
+byId<HTMLFormElement>('addForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget as HTMLFormElement;
+  const nameInput = byId<HTMLInputElement>('newName');
+  const typeInput = byId<HTMLSelectElement>('newType');
+  const name = nameInput.value.trim();
+  if (!name) {
+    manageResult('', 'Escribe el nombre del participante.');
+    nameInput.focus();
+    return;
+  }
+  if (!typeInput.value) {
+    manageResult('', 'Elige el tipo de participante.');
+    typeInput.focus();
+    return;
+  }
+  const button = byId<HTMLButtonElement>('addBtn');
+  button.disabled = true;
+  manageResult('');
+  await guarded(async () => {
+    try {
+      await api('/api/admin/participants', {
+        method: 'POST',
+        body: { name, type: typeInput.value },
+      });
+    } catch (error) {
+      const status = isApiError(error) ? error.status : 0;
+      if (status === 401) throw error;
+      manageResult(
+        '',
+        status === 409
+          ? 'Ya hay un participante con ese nombre. Si está oculto, vuelve a mostrarlo abajo.'
+          : status === 400
+            ? 'Ese nombre no es válido. Revísalo e inténtalo de nuevo.'
+            : 'No se pudo añadir. Revisa la conexión e inténtalo de nuevo.',
+      );
+      return;
+    }
+    form.reset();
+    manageResult(
+      `Se añadió «${name}». Quien ya tenga abierta la votación debe recargar la página.`,
+    );
+    await refresh();
+  });
+  button.disabled = false;
 });
 
 filter.addEventListener('change', () => {

@@ -176,6 +176,7 @@ describe('admin', () => {
       '/api/admin/ranking',
       '/api/admin/votes',
       '/api/admin/export.csv',
+      '/api/admin/participants',
     ]) {
       expect((await anon.get(path)).status).toBe(401);
     }
@@ -304,6 +305,108 @@ describe('admin', () => {
     expect(lines[1]).toMatch(
       /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},Cooperativa Láctea San Isidro,cooperativa,5,[A-Za-z0-9_-]{8}$/,
     );
+  });
+});
+
+describe('gestión de participantes desde el panel (PT-17)', () => {
+  const PATH = '/api/admin/participants';
+  interface AdminParticipant extends Participant {
+    active: boolean;
+    hasVotes: boolean;
+  }
+
+  it('exige sesión de admin para añadir y quitar', async () => {
+    const voter = client(app);
+    const { participants: list } = await participants(voter);
+    const add = await voter.post(PATH, { name: 'Intruso', type: 'emprendimiento' });
+    expect(add.status).toBe(401);
+    const hide = await voter.post(`${PATH}/${at(list, 0).id}/active`, { active: false });
+    expect(hide.status).toBe(401);
+    expect((await participants(voter)).participants).toEqual(list);
+  });
+
+  it('bloquea las peticiones de otro sitio aunque haya sesión', async () => {
+    const admin = await loginAdmin(app);
+    const body = { name: 'Intruso', type: 'emprendimiento' };
+    expect((await admin.post(PATH, body, { origin: 'https://evil.example' })).status).toBe(403);
+  });
+
+  it('añade un participante que se puede votar y entra en el ranking', async () => {
+    const admin = await loginAdmin(app);
+    const res = await admin.post(PATH, { name: '  Quesos   Ñandú ', type: 'emprendimiento' });
+    expect(res.status).toBe(201);
+    const created = await json<AdminParticipant>(res);
+    expect(created).toMatchObject({ name: 'Quesos Ñandú', active: true, hasVotes: false });
+
+    const voter = client(app);
+    const { participants: list } = await participants(voter);
+    expect(list.at(-1)).toEqual({ id: created.id, name: 'Quesos Ñandú', type: 'emprendimiento' });
+    const vote = await voter.post('/api/votes', { participantId: created.id, score: 5 });
+    expect(vote.status).toBe(201);
+    const ranking = await json<Ranking>(await admin.get('/api/admin/ranking'));
+    expect(ranking.ranking[0]).toMatchObject({ id: created.id, votes: 1, position: 1 });
+  });
+
+  it('rechaza nombres repetidos, también si cambian las mayúsculas o está oculto', async () => {
+    const admin = await loginAdmin(app);
+    const first = await admin.post(PATH, { name: 'Quesos Ñandú', type: 'emprendimiento' });
+    const { id } = await json<AdminParticipant>(first);
+    await admin.post(`${PATH}/${id}/active`, { active: false });
+    const again = await admin.post(PATH, { name: 'QUESOS ÑANDÚ', type: 'cooperativa' });
+    expect(again.status).toBe(409);
+  });
+
+  it('dos altas simultáneas con el mismo nombre crean uno solo', async () => {
+    const admin = await loginAdmin(app);
+    const body = { name: 'A la vez', type: 'emprendimiento' };
+    const res = await Promise.all([admin.post(PATH, body), admin.post(PATH, body)]);
+    expect(res.map((r) => r.status).sort()).toEqual([201, 409]);
+  });
+
+  it.each([
+    [{ name: '   ', type: 'emprendimiento' }],
+    [{ name: '---', type: 'emprendimiento' }],
+    [{ name: 'a'.repeat(121), type: 'emprendimiento' }],
+    [{ name: 'con\u0000nulo', type: 'emprendimiento' }],
+    [{ name: 42, type: 'emprendimiento' }],
+    [{ name: 'Sin tipo' }],
+    [{ name: 'Tipo raro', type: 'otro' }],
+  ])('valida los datos del alta %#', async (body) => {
+    const admin = await loginAdmin(app);
+    expect((await admin.post(PATH, body)).status).toBe(400);
+  });
+
+  it('quita y vuelve a mostrar sin perder los votos', async () => {
+    const voter = client(app);
+    const { participants: list } = await participants(voter);
+    const target = at(list, 0);
+    await voter.post('/api/votes', { participantId: target.id, score: 4 });
+    const admin = await loginAdmin(app);
+    const setActive = (active: unknown, id = target.id) =>
+      admin.post(`${PATH}/${id}/active`, { active });
+
+    expect((await setActive(false)).status).toBe(200);
+    expect((await participants(voter)).participants.map((p) => p.id)).not.toContain(target.id);
+    const late = client(app);
+    await participants(late);
+    const rejected = await late.post('/api/votes', { participantId: target.id, score: 5 });
+    expect(rejected.status).toBe(404);
+    const hidden = await json<Ranking & { voters: number }>(await admin.get('/api/admin/ranking'));
+    expect(hidden).toMatchObject({ totalVotes: 0, voters: 0 });
+    expect(await (await admin.get('/api/admin/export.csv')).text()).toContain(target.name);
+    const all = await json<{ participants: AdminParticipant[] }>(await admin.get(PATH));
+    expect(all.participants.find((p) => p.id === target.id)).toMatchObject({
+      active: false,
+      hasVotes: true,
+    });
+
+    expect((await setActive(true)).status).toBe(200);
+    const shown = await json<Ranking>(await admin.get('/api/admin/ranking'));
+    expect(shown.ranking[0]).toMatchObject({ id: target.id, votes: 1 });
+
+    expect((await setActive('false')).status).toBe(400);
+    expect((await setActive(false, 'x')).status).toBe(400);
+    expect((await setActive(false, '00000000-0000-4000-8000-000000000000')).status).toBe(404);
   });
 });
 

@@ -51,6 +51,37 @@
           <p class="note" id="updated"></p>
         </section>
 
+        <details class="card block manage" id="manage">
+          <summary>Añadir o quitar participantes</summary>
+          <form id="addForm" novalidate>
+            <div>
+              <label class="f" for="newName">Nombre del participante</label>
+              <input id="newName" name="name" type="text" maxlength="120" autocomplete="off" />
+            </div>
+            <div>
+              <label class="f" for="newType">Tipo</label>
+              <select id="newType" name="type">
+                <option value="">Elige uno…</option>
+                <option value="cooperativa">Productor lácteo</option>
+                <option value="emprendimiento">Emprendimiento</option>
+              </select>
+            </div>
+            <button class="go" id="addBtn" type="submit">Añadir</button>
+          </form>
+          <p class="err" id="manageErr" role="alert"></p>
+          <p class="note" id="manageMsg" role="status"></p>
+          <h3 id="activeTitle"></h3>
+          <p class="note">
+            Al quitar a alguien deja de verse en la votación y en el ranking. Sus votos se conservan
+            y puedes volver a mostrarlo.
+          </p>
+          <ul class="people" id="activeList"></ul>
+          <details id="hiddenBox">
+            <summary id="hiddenTitle"></summary>
+            <ul class="people" id="hiddenList"></ul>
+          </details>
+        </details>
+
         <section class="card block">
           <h2>Ranking</h2>
           <p class="note" id="rankNote"></p>

@@ -27,6 +27,10 @@ const go = byId<HTMLButtonElement>('go');
 let participants: Participant[] = [];
 const myVotes = new Map<string, number>(); // participantId -> score
 
+/** True when every visible participant has a vote; hidden ones do not count. */
+const allRated = (): boolean =>
+  participants.length > 0 && participants.every((p) => myVotes.has(p.id));
+
 const findParticipant = (id: string): Participant | undefined =>
   participants.find((p) => p.id === id);
 
@@ -111,7 +115,7 @@ function renderSum(): void {
     li.append(n, bar, v);
     ul.append(li);
   }
-  const all = participants.length > 0 && ids.length === participants.length;
+  const all = allRated();
   go.disabled = all;
   if (all) err.textContent = 'Ya puntuaste a todos los participantes. ¡Gracias!';
 }
@@ -177,7 +181,7 @@ frm.addEventListener('submit', async (e) => {
     }
   } finally {
     go.textContent = 'Enviar puntuación';
-    go.disabled = participants.length > 0 && myVotes.size >= participants.length;
+    go.disabled = allRated();
   }
 });
 

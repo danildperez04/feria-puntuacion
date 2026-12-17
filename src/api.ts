@@ -43,6 +43,11 @@ export interface Participant {
   type: ParticipantType;
 }
 
+export interface AdminParticipant extends Participant {
+  active: boolean;
+  hasVotes: boolean;
+}
+
 export interface MyVote {
   participantId: string;
   score: number;
