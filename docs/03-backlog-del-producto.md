@@ -1,6 +1,6 @@
 # Backlog del Producto — Feria de cooperativas: sistema de puntuación
 
-**Versión:** 0.1.1
+**Versión:** 0.1.2
 **Fecha:** 2026-12-04
 **Autor:** Danild Pérez
 
@@ -20,7 +20,7 @@
 | ----------------- | ------------------------------------------------- | -------------------------- |
 | E1 Votación       | El público puntúa lo que probó                    | HU-01, HU-02, HU-03        |
 | E2 Panel de admin | La organización consulta y exporta los resultados | HU-04, HU-05, HU-06, HU-07 |
-| E3 Operación      | Preparar y controlar la feria                     | HU-08, HU-09               |
+| E3 Operación      | Preparar y controlar la feria                     | HU-08, HU-09, HU-10        |
 
 ## 3. Historias por sprint
 
@@ -39,9 +39,10 @@
 
 ### Sprint 2: estabilización y feria (12 al 17 de diciembre de 2026)
 
-| HU    | Historia                                                                                         | Prioridad | RF    | Sprint | Estado    |
-| ----- | ------------------------------------------------------------------------------------------------ | --------- | ----- | ------ | --------- |
-| HU-09 | Como organizador, quiero abrir y cerrar la votación, para que no entren votos fuera del horario. | Could     | RF-11 | 2      | PENDIENTE |
+| HU    | Historia                                                                                                         | Prioridad | RF    | Sprint | Estado       |
+| ----- | ---------------------------------------------------------------------------------------------------------------- | --------- | ----- | ------ | ------------ |
+| HU-09 | Como organizador, quiero abrir y cerrar la votación, para que no entren votos fuera del horario.                 | Could     | RF-11 | 2      | PENDIENTE    |
+| HU-10 | Como organizador, quiero añadir o quitar participantes desde el panel, para responder a los imprevistos del día. | Could     | RF-12 | 2      | IMPLEMENTADO |
 
 Tareas técnicas del Sprint 2 (no son historias):
 
@@ -108,6 +109,13 @@ Tareas técnicas del Sprint 2 (no son historias):
 
 - Con la votación cerrada, el servidor rechaza los votos nuevos y la página lo explica.
 
+**HU-10**
+
+- Un participante añadido aparece en la votación al recargar la página y entra en el ranking.
+- No se aceptan nombres vacíos ni repetidos, aunque el existente esté oculto.
+- Al quitar a alguien, el panel pide confirmación; deja de verse en la votación y en el ranking.
+- Nada se borra: al volver a mostrarlo, recupera sus votos.
+
 ## 4. Definición de terminado por historia
 
 Este proyecto no tiene `04-plan-scrum.md`: se omitió por ser de una persona y dos semanas. Una
@@ -122,7 +130,8 @@ historia está terminada cuando:
 
 ## Historial
 
-| Versión | Fecha      | Autor        | Cambio                                             |
-| ------- | ---------- | ------------ | -------------------------------------------------- |
-| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial                                   |
-| 0.1.1   | 2026-12-17 | Danild Pérez | HU-04: enlace al panel desde la página de votación |
+| Versión | Fecha      | Autor        | Cambio                                              |
+| ------- | ---------- | ------------ | --------------------------------------------------- |
+| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial                                    |
+| 0.1.1   | 2026-12-17 | Danild Pérez | HU-04: enlace al panel desde la página de votación  |
+| 0.1.2   | 2026-12-17 | Danild Pérez | HU-10: añadir o quitar participantes desde el panel |

@@ -1,6 +1,6 @@
 # Guía de Despliegue — Feria de cooperativas: sistema de puntuación
 
-**Versión:** 0.2.0
+**Versión:** 0.2.1
 **Fecha:** 2026-12-04
 **Autor:** Danild Pérez
 
@@ -115,6 +115,14 @@ PR desde forks no reciben secretos (el CI solo usa `pull_request` y permisos de 
 **Sin verificar:** `scripts/migrate.ts` contra un Neon real (solo se probó con PGlite) y el workflow
 en GitHub (el repo aún no tiene remoto). Se comprueban en el primer despliegue.
 
+### Cambiar participantes durante la feria
+
+Desde el panel: _Añadir o quitar participantes_ (ADR-0013). Quien ya tenga abierta la votación debe
+recargar la página.
+
+**No ejecutar el workflow de migraciones con la feria abierta:** oculta a los añadidos desde el panel
+y vuelve a mostrar a los quitados que estén en `db/participants.json`.
+
 ## 6. Respaldo y restauración
 
 | Cuándo                    | Qué                                                          | Dónde                                                    |
@@ -141,3 +149,4 @@ con ella.
 | ------- | ---------- | ------------ | ------------------------------------------------------------------- |
 | 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial                                                    |
 | 0.2.0   | 2026-12-04 | Danild Pérez | Configuración de GitHub, migraciones desde Actions y release-please |
+| 0.2.1   | 2026-12-17 | Danild Pérez | Cambios de participantes durante la feria                           |

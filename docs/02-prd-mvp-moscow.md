@@ -1,6 +1,6 @@
 # PRD — MVP con MoSCoW — Feria de cooperativas: sistema de puntuación
 
-**Versión:** 0.1.0
+**Versión:** 0.1.1
 **Fecha:** 2026-12-04
 **Autor:** Danild Pérez
 
@@ -46,7 +46,7 @@ alternativa), **Could** (deseable si sobra tiempo) y **Won't** (no en esta versi
 | RF-09 | Actualizar el panel automáticamente cada 15 s.                                            | Should    | HU-05 |
 | RF-10 | Cargar y actualizar los participantes desde un archivo.                                   | Must      | HU-08 |
 | RF-11 | Abrir y cerrar la votación desde el panel.                                                | Could     | HU-09 |
-| RF-12 | Gestionar participantes (alta, edición, baja) desde el panel.                             | Could     | —     |
+| RF-12 | Añadir, ocultar y volver a mostrar participantes desde el panel.                          | Could     | HU-10 |
 | RF-13 | Mostrar un ranking público en vivo.                                                       | Won't     | —     |
 | RF-14 | Puntuar varios criterios por producto (sabor, presentación…).                             | Won't     | —     |
 
@@ -92,6 +92,7 @@ El MVP es todo lo Must.
 
 ## Historial
 
-| Versión | Fecha      | Autor        | Cambio           |
-| ------- | ---------- | ------------ | ---------------- |
-| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial |
+| Versión | Fecha      | Autor        | Cambio                                            |
+| ------- | ---------- | ------------ | ------------------------------------------------- |
+| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial                                  |
+| 0.1.1   | 2026-12-17 | Danild Pérez | RF-12 pasa a HU-10: añadir y ocultar, sin edición |

@@ -1,6 +1,6 @@
 # Plan de Pruebas — Feria de cooperativas: sistema de puntuación
 
-**Versión:** 0.1.0
+**Versión:** 0.1.1
 **Fecha:** 2026-12-04
 **Autor:** Danild Pérez
 
@@ -54,6 +54,7 @@
 | PT-14 | La API no arranca con `ADMIN_PASSWORD` o `COOKIE_SECRET` débiles                                                              | RNF-01          | Integración            |
 | PT-15 | Las respuestas llevan `Cache-Control: no-store`, `nosniff` y CSP                                                              | RNF-01          | Integración            |
 | PT-16 | Login correcto → sesión; cerrar sesión la invalida                                                                            | RF-04           | Integración            |
+| PT-17 | Añadir, ocultar y volver a mostrar participantes: exige sesión, valida, rechaza repetidos y conserva los votos                | RF-12           | Integración            |
 
 ## 5. Datos de prueba
 
@@ -83,3 +84,4 @@ Todavía no hay umbral configurado. Los 16 casos críticos de §4 son obligatori
 | Versión | Fecha      | Autor        | Cambio           |
 | ------- | ---------- | ------------ | ---------------- |
 | 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial |
+| 0.1.1   | 2026-12-17 | Danild Pérez | PT-17            |

@@ -1,6 +1,6 @@
 # Estado del Proyecto — Feria de cooperativas: sistema de puntuación
 
-**Versión:** 0.1.0
+**Versión:** 0.1.1
 **Fecha:** 2026-12-04
 **Autor:** Danild Pérez
 
@@ -26,20 +26,20 @@
 
 ## 3. Avance por requerimiento
 
-| RF    | Descripción                                           | Estado            |
-| ----- | ----------------------------------------------------- | ----------------- |
-| RF-01 | Listar participantes activos por tipo                 | IMPLEMENTADO      |
-| RF-02 | Registrar una puntuación del 1 al 5                   | IMPLEMENTADO      |
-| RF-03 | Mostrar los votos propios y bloquear los ya puntuados | IMPLEMENTADO      |
-| RF-04 | Login y logout de admin                               | IMPLEMENTADO      |
-| RF-05 | Ranking con puntaje bayesiano y distribución          | IMPLEMENTADO      |
-| RF-06 | Lista de votos con filtro y paginación                | IMPLEMENTADO      |
-| RF-07 | Exportar CSV                                          | IMPLEMENTADO      |
-| RF-08 | Cifras resumen                                        | IMPLEMENTADO      |
-| RF-09 | Actualización automática cada 15 s                    | IMPLEMENTADO      |
-| RF-10 | Cargar participantes desde un archivo                 | IMPLEMENTADO      |
-| RF-11 | Abrir y cerrar la votación                            | PENDIENTE         |
-| RF-12 | Gestionar participantes desde el panel                | PENDIENTE (Could) |
+| RF    | Descripción                                           | Estado                     |
+| ----- | ----------------------------------------------------- | -------------------------- |
+| RF-01 | Listar participantes activos por tipo                 | IMPLEMENTADO               |
+| RF-02 | Registrar una puntuación del 1 al 5                   | IMPLEMENTADO               |
+| RF-03 | Mostrar los votos propios y bloquear los ya puntuados | IMPLEMENTADO               |
+| RF-04 | Login y logout de admin                               | IMPLEMENTADO               |
+| RF-05 | Ranking con puntaje bayesiano y distribución          | IMPLEMENTADO               |
+| RF-06 | Lista de votos con filtro y paginación                | IMPLEMENTADO               |
+| RF-07 | Exportar CSV                                          | IMPLEMENTADO               |
+| RF-08 | Cifras resumen                                        | IMPLEMENTADO               |
+| RF-09 | Actualización automática cada 15 s                    | IMPLEMENTADO               |
+| RF-10 | Cargar participantes desde un archivo                 | IMPLEMENTADO               |
+| RF-11 | Abrir y cerrar la votación                            | PENDIENTE                  |
+| RF-12 | Gestionar participantes desde el panel                | IMPLEMENTADO (sin edición) |
 
 ### Trazabilidad
 
@@ -55,6 +55,7 @@
 | RF-08, RF-09 | HU-05 | UAT                        | 1      |
 | RF-10        | HU-08 | PT-13                      | 1      |
 | RF-11        | HU-09 | —                          | 2      |
+| RF-12        | HU-10 | PT-17                      | 2      |
 
 ## 4. Riesgos abiertos
 
@@ -88,6 +89,7 @@
 
 ## Historial
 
-| Versión | Fecha      | Autor        | Cambio           |
-| ------- | ---------- | ------------ | ---------------- |
-| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial |
+| Versión | Fecha      | Autor        | Cambio                              |
+| ------- | ---------- | ------------ | ----------------------------------- |
+| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial                    |
+| 0.1.1   | 2026-12-17 | Danild Pérez | RF-12 implementado (alta y ocultar) |
