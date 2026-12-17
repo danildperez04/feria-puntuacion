@@ -1,6 +1,6 @@
 # Backlog del Producto — Feria de cooperativas: sistema de puntuación
 
-**Versión:** 0.1.0
+**Versión:** 0.1.1
 **Fecha:** 2026-12-04
 **Autor:** Danild Pérez
 
@@ -73,6 +73,7 @@ Tareas técnicas del Sprint 2 (no son historias):
 
 **HU-04**
 
+- Desde la página de votación llego al login con el enlace «Acceso para la organización».
 - Con la contraseña correcta entro al panel; con una incorrecta veo "Contraseña incorrecta".
 - Tras 10 intentos fallidos en 15 min, veo "Demasiados intentos".
 - "Cerrar sesión" me devuelve al login, y la sesión caduca sola a las 8 h.
@@ -121,6 +122,7 @@ historia está terminada cuando:
 
 ## Historial
 
-| Versión | Fecha      | Autor        | Cambio           |
-| ------- | ---------- | ------------ | ---------------- |
-| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial |
+| Versión | Fecha      | Autor        | Cambio                                             |
+| ------- | ---------- | ------------ | -------------------------------------------------- |
+| 0.1.0   | 2026-12-04 | Danild Pérez | Creación inicial                                   |
+| 0.1.1   | 2026-12-17 | Danild Pérez | HU-04: enlace al panel desde la página de votación |
